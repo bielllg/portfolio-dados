@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gabriel Reis • Portfólio em Dados</title>
+<link rel="stylesheet" href="style.css?v=reference-bg-mix">
+<header>
+
+
+<strong class="site-name">Gabriel Reis</strong>
+<nav id="site-nav"><a href="#" aria-current="page">Sobre</a><button>Stack</button><button>Projetos</button><button>Contato</button></nav>
+<div class="header-controls"><div class="languages" aria-label="Idioma"><button type="button" aria-pressed="true" lang="pt-BR">PT</button><button type="button" aria-pressed="false" lang="en">EN</button></div><button id="theme" type="button" aria-label="Alternar tema" aria-pressed="false">☼</button></div>
+<button id="menu" aria-expanded="false" aria-controls="site-nav">Menu</button>
+</header>
+<main>
+<section>
+<small>Portfólio em dados</small>
+<h1>Gabriel <span>Reis</span></h1>
+<h2>Analista de Dados • Business Intelligence</h2>
+<p>Gosto de entender o que está por trás de uma mudança nos números. Uso SQL e Python para investigar os dados e o Power BI para criar painéis que mostram onde e por que os indicadores variaram.</p>
+<footer>
+<div class="actions">
+<button class="primary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 5h20v14H2zM2 6l10 7L22 6"/></svg>Enviar e-mail</button>
+<button data-label="Currículo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 2h9l5 5v15H5zM14 2v6h5M8 12h8m-8 4h6"/></svg><span>Currículo<em>Português · PDF</em></span></button>
+<button data-label="Resume"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 2h9l5 5v15H5zM14 2v6h5M8 12h8m-8 4h6"/></svg><span>Resume<em>English · PDF</em></span></button>
+</div>
+<div class="social">
+<a href="https://www.linkedin.com/in/gabriel-reis-a09373358/" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h18v18H3z"/><path fill="#090a11" d="M6 10h2.5v8H6zm4 0h2.4v1.1C14 8.8 18 9 18 13.6V18h-2.5v-4.2c0-2.7-3-2.6-3 0V18H10z"/><circle cx="7.2" cy="7.4" r="1.4" fill="#090a11"/></svg><span>LinkedIn</span><span class="social-arrow" aria-hidden="true">↗</span></a>
+<a href="https://github.com/bielllg" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.25.77-.55v-2.08c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.68.08-.68 1.13.08 1.72 1.16 1.72 1.16 1 1.72 2.62 1.22 3.26.93.1-.73.39-1.22.71-1.5-2.5-.29-5.12-1.25-5.12-5.57 0-1.23.44-2.24 1.16-3.03-.12-.29-.5-1.43.11-2.98 0 0 .94-.3 3.09 1.16a10.75 10.75 0 0 1 5.62 0c2.15-1.46 3.09-1.16 3.09-1.16.61 1.55.23 2.69.11 2.98.72.79 1.16 1.8 1.16 3.03 0 4.33-2.63 5.28-5.14 5.56.4.35.76 1.03.76 2.08v3.08c0 .3.2.65.77.54A11.25 11.25 0 0 0 12 .75Z"/></svg><span>GitHub</span><span class="social-arrow" aria-hidden="true">↗</span></a>
+</div>
+</footer>
+</section>
+<div class="scene" role="img" aria-label="Banco de dados azul em três camadas com selo SQL, gráfico de crescimento, consulta SQL e gráfico de rosca"><img src="dados.png" alt=""></div>
+</main>
+<button id="motion" aria-label="Pausar animações" title="Pausar animações"></button>
+<dialog><h3></h3><p></p><form method="dialog"><button class="primary">Fechar</button></form></dialog>
+<script>
+const menu=document.querySelector('#menu'), nav=document.querySelector('nav'), modal=document.querySelector('dialog')
+menu.onclick=()=>menu.setAttribute('aria-expanded',nav.classList.toggle('open'))
+document.addEventListener('keydown',event=>{
+ if(event.key==='Escape' && nav.classList.contains('open')){
+  menu.click()
+  menu.focus()
+ }
+})
+document.querySelectorAll('nav > button, footer button').forEach(button=>button.onclick=()=>{
+ if(nav.classList.contains('open'))menu.click()
+ const label=button.dataset.label || button.textContent.trim()
+ modal.querySelector('h3').textContent=label
+ modal.querySelector('p').textContent=['Currículo','Resume'].includes(label)?'O PDF ainda não foi adicionado.':label==='Enviar e-mail'?'O endereço de e-mail ainda não foi adicionado.':['GitHub','LinkedIn'].includes(label)?'O link do perfil ainda não foi adicionado.':label==='Sobre'?document.querySelector('section p').textContent:'Esta seção está em construção.'
+ modal.showModal()
+})
+
+const translations=[
+ ['nav a','About'],['nav > button:nth-of-type(1)','Stack'],['nav > button:nth-of-type(2)','Projects'],
+ ['nav > button:nth-of-type(3)','Contact'],
+ ['small','Data portfolio'],['h2','Data Analyst • Business Intelligence'],
+ ['section p','I like finding out what drives changes in the numbers. I use SQL and Python to investigate data and Power BI to build dashboards that show where and why metrics changed.'],
+ ['.actions button:nth-child(2) span','Résumé<em>Portuguese · PDF</em>']
+].map(([selector,en])=>{const node=document.querySelector(selector);return {node,en,pt:node.innerHTML}})
+document.querySelectorAll('.languages button').forEach(button=>button.onclick=()=>{
+ const english=button.lang==='en'
+ document.documentElement.lang=english?'en':'pt-BR'
+ for(const item of translations)item.node.innerHTML=english?item.en:item.pt
+ document.querySelectorAll('.languages button').forEach(option=>option.setAttribute('aria-pressed',option===button))
+ const email=document.querySelector('.actions .primary')
+ email.lastChild.textContent=english?'Send email':'Enviar e-mail'
+})
+const theme=document.querySelector('#theme')
+theme.onclick=()=>{
+ const light=document.body.classList.toggle('light')
+ theme.setAttribute('aria-pressed',light)
+ theme.textContent=light?'☾':'☼'
+}
+</script>
+<script src="scene.bundle.js?v=flow5"></script>
+</html>
+
+

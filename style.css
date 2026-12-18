@@ -418,18 +418,18 @@ html[lang=en] #stack [lang=pt-BR],html[lang=pt-BR] #stack [lang=en]{display:none
  45%{transform:translateY(-11px)}
 }
 @keyframes stack-wave-drift{
- 0%,100%{transform:translateY(3px) scaleY(.985)}
- 54%{transform:translateY(-5px) scaleY(1.045)}
+ 0%,100%{transform:translateY(1px) scaleY(.994)}
+ 54%{transform:translateY(-2px) scaleY(1.012)}
 }
 
 .trend-sweep{animation:stack-wave-sweep 6.36s linear infinite}
 @keyframes stack-wave-sweep{
  0%{stroke-dashoffset:18;opacity:0}
- 12%,72%{opacity:.94}
+ 22%,62%{opacity:.46}
  84%,100%{stroke-dashoffset:-101;opacity:0}
 }
 @media(max-width:600px){
  body{--mobile-stack-title-size:clamp(50px,13vw,70px)}
  #stack-title{font-size:var(--mobile-stack-title-size)}
- main h1{font-size:calc(var(--mobile-stack-title-size) * 1.1 * 1.05)}
+ main h1{font-size:calc(var(--mobile-stack-title-size) * 1.1 * 1.16)}
 }

@@ -366,3 +366,35 @@ html[lang=en] #stack [lang=pt-BR],html[lang=pt-BR] #stack [lang=en]{display:none
  #stack .learning article{min-height:68px;padding:9px}
  #stack .learning img{width:100%;max-width:56px;height:44px}
 }
+
+
+/* Reflective glass on the tool rows, inside the existing stage cards. */
+.workflow li{
+ position:relative;
+ overflow:hidden;
+ background:linear-gradient(162deg,#d6ebff31 0%,#aec8ee12 37%,#18273d60 54%,#b4daff22 100%),#243449a6;
+ border-color:#c4e3ff51;
+ box-shadow:inset 0 1px 0 #edf9ff55,inset 0 -1px 0 #a5ccff2e,inset 0 0 9px #b1dbff12,0 3px 8px #050a164a;
+}
+.workflow li::before{
+ content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+ background:linear-gradient(105deg,#eef8ff20,transparent 32%,transparent 70%,#b7deff17);
+}
+.workflow .statistics-icon{width:23px;height:23px;flex:none;color:#83c3ff}
+.workflow .stack-dax{filter:brightness(0) saturate(100%) invert(84%) sepia(95%) saturate(899%) hue-rotate(349deg)}
+.light .workflow li{background:linear-gradient(155deg,#fff,#d9e6f6ae);border-color:#748aa65c}
+.light .workflow .statistics-icon{color:#22528a}
+.light .workflow .stack-dax{filter:brightness(0) saturate(100%) invert(29%) sepia(94%) saturate(1082%) hue-rotate(17deg)}
+#stack .learning article{
+ display:flex;justify-content:center;align-items:center;gap:9px;
+ height:58px;min-height:0;padding:7px 10px;
+ font-size:14px;font-weight:700;
+}
+#stack .learning img{width:38px;height:36px;flex:none}
+@media(min-width:1151px){
+ .workflow{transform:translateX(clamp(14px,2vw,30px))}
+}
+@media(max-width:600px){
+ #stack .learning article{height:48px;flex-direction:column;gap:2px;padding:3px 4px;font-size:clamp(10px,2.9vw,13px)}
+ #stack .learning img{width:27px;height:24px}
+}

@@ -4,22 +4,11 @@ import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.j
 const host = document.querySelector('.scene')
 const canvas = document.createElement('canvas')
 const context = canvas.getContext('webgl2',{alpha:true, antialias:true})
-const motion=document.querySelector('#motion')
-let paused=false
-motion.onclick=()=>{
- paused=!paused
- document.body.classList.toggle('paused',paused)
- motion.title=paused?'Reproduzir animações':'Pausar animações'
- motion.setAttribute('aria-label',motion.title)
- motion.dispatchEvent(new Event('change'))
-}
 function fallback(){
  const image=new Image()
  image.alt=''
- const sync=()=>image.src=paused?'dados.png':'dados.webp'
  image.onerror=()=>{image.onerror=null;image.src='dados.png'}
- sync()
- motion.addEventListener('change',sync)
+ image.src='dados.webp'
  host.replaceChildren(image)
 }
 if(context){try{buildScene()}catch(error){console.error(error);fallback()}}
@@ -285,7 +274,7 @@ function buildScene(){
  function animate(now){
   frame=0
   if(!visible || !canvas.isConnected)return
-  const still=paused
+  const still=false
   if(!still)frame=requestAnimationFrame(animate)
   const dt=last===null?0:(now-last)/1000
   elapsed+=dt
@@ -314,7 +303,6 @@ function buildScene(){
   visible=entry.isIntersecting
   restart()
  }).observe(host)
- motion.addEventListener('change',restart)
  document.addEventListener('visibilitychange',()=>{last=null})
  document.addEventListener('pointermove',e=>{
   if(e.pointerType==='mouse'){

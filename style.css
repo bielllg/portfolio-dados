@@ -220,3 +220,10 @@ body.light header .site-name{
  padding:2px 4px;
  text-shadow:0 0 8px #ffca2633;
 }
+.actions button,.actions .primary{border-radius:11px}
+.actions button[data-label="Currículo"]{box-shadow:0 0 12px #ffca2626;border-color:#d8cba4}
+header .site-name{font-size:clamp(18.7px,2.2vw,29.7px)}
+header .languages button[aria-pressed="false"]{background:transparent;opacity:.8}
+@media(max-width:710px){
+ header .site-name{font-size:clamp(15.12px,4.32vw,18.36px)}
+}

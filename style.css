@@ -404,17 +404,15 @@ html[lang=en] #stack [lang=pt-BR],html[lang=pt-BR] #stack [lang=en]{display:none
 .usage i{position:relative;background:#81869630}
 .usage i::before{
  content:"";position:absolute;inset:0 auto 0 0;width:var(--value);
- border-radius:inherit;background:linear-gradient(90deg,#4165ff,#55d7ff);
+ border-radius:inherit;background:#4165ff;transition:transform .23s ease-out;
 }
 .usage i::before{
  transform:scaleX(var(--progress,1));
  transform-origin:left center;
 }
 .usage-count{font-variant-numeric:tabular-nums}
-@media(prefers-reduced-motion:no-preference){
- .scatter circle{animation:stack-points-rise 4.4s var(--travel-delay,0s) ease-in-out infinite}
+.scatter circle{animation:stack-points-rise 4.4s var(--travel-delay,0s) ease-in-out infinite}
  .trend-lines{transform-origin:center;animation:stack-wave-drift 7s ease-in-out infinite}
-}
 @keyframes stack-points-rise{
  0%,100%{transform:translateY(0)}
  45%{transform:translateY(-11px)}

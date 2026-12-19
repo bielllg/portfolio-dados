@@ -242,6 +242,7 @@ nav.querySelector('[href="#stack"]').addEventListener('click', () => {
 
 const contactForm = document.querySelector('.contact-form')
 const contactPhone = contactForm.elements.phone
+const isLocalContact = window.location.protocol === 'file:'
 const contactFeedback = contactForm.querySelector('.contact-feedback')
 contactPhone.addEventListener('input', () => {
  contactPhone.removeAttribute('aria-invalid')
@@ -250,10 +251,14 @@ contactPhone.addEventListener('input', () => {
 contactForm.addEventListener('submit', async event => {
  event.preventDefault()
  const english = document.documentElement.lang === 'en'
+ if (isLocalContact) {
+  window.location.href = 'https://portfolio-dados-livid.vercel.app/#contato'
+  return
+ }
  const name = contactForm.elements.name.value.trim()
  const phone = contactPhone.value.trim()
  const digits = phone.replace(/[^0-9]/g, '')
- if (!/^[+0-9 ().-]+$/.test(phone) || digits.length < 8 || digits.length > 15) {
+ if (!/^\+?[0-9 ().-]+$/.test(phone) || digits.length < 8 || digits.length > 15) {
   contactPhone.setAttribute('aria-invalid','true')
   contactFeedback.textContent = english ? 'Enter a valid WhatsApp number with area code.' : 'Digite um WhatsApp válido com DDD.'
   contactPhone.focus()
@@ -270,22 +275,30 @@ contactForm.addEventListener('submit', async event => {
  contactForm.setAttribute('aria-busy','true')
  contactFeedback.removeAttribute('data-status')
  contactFeedback.textContent = english ? 'Sending…' : 'Enviando…'
- const recipient = document.getElementById('contact-email').getAttribute('href').slice(7)
+ let deliveryError
  try {
-  const response = await fetch('https://formsubmit.co/ajax/' + recipient, {
+  const response = await fetch('/api/contact', {
    method:'POST',
    headers:{'Content-Type':'application/json','Accept':'application/json'},
-   signal:AbortSignal.timeout(15000),
-   body:JSON.stringify({Nome:name, WhatsApp:phone, _subject:'Novo contato pelo portfólio', _captcha:'false'})
+   body:JSON.stringify({name, phone, website:contactForm.elements.website.value})
   })
   const result = await response.json()
-  if (!response.ok || ![true,'true'].includes(result.success)) throw new Error('Submission rejected')
+  if (!response.ok || result.success !== true) {
+   deliveryError = result.error
+   throw new Error('Submission rejected')
+  }
   contactForm.reset()
   contactFeedback.dataset.status = 'success'
   contactFeedback.textContent = english ? 'Contact sent! Thanks. I’ll get in touch on WhatsApp.' : 'Contato enviado! Obrigado. Vou te chamar pelo WhatsApp.'
  } catch {
   contactFeedback.dataset.status = 'error'
-  contactFeedback.textContent = english ? 'Could not send your contact. Try again or use the email link above.' : 'Não foi possível enviar. Tente novamente ou use o link de e-mail acima.'
+  if (deliveryError === 'rate-limit') {
+   contactFeedback.textContent = english ? 'Please wait a moment and try again.' : 'Aguarde um pouco e tente novamente.'
+  } else if (deliveryError === 'invalid') {
+   contactFeedback.textContent = english ? 'Check your name and WhatsApp number.' : 'Confira seu nome e número de WhatsApp.'
+  } else {
+   contactFeedback.textContent = english ? 'Email delivery is unavailable right now. Please try again in a moment.' : 'O envio está indisponível no momento. Tente novamente em instantes.'
+  }
  } finally {
   button.disabled = false
   contactForm.removeAttribute('aria-busy')

@@ -687,7 +687,8 @@ body:not(.light) #projetos .library-state>span[lang]{color:color-mix(in srgb,cur
  font-size:12px;line-height:1.35;
 }
 .showcase-tools img{width:16px;height:16px;flex:none;object-fit:contain}
-.showcase-tools img[src$="/nextjs.svg"],.showcase-tools img[src$="/maplibre.svg"]{filter:brightness(0) invert(1)}
+.showcase-tools img[src$="/nextjs.svg"]{border-radius:50%;outline:1px solid #8ba8d788}
+.showcase-tools img[src$="/maplibre.svg"]{filter:brightness(0) invert(1)}
 .showcase-tools img[src$="/statsbomb.png"]{background:#fff;border-radius:3px}
 body:not(.light) #projetos .showcase-copy>p{color:var(--project-muted)}
 .light .showcase-tools li{color:#274078;background:#e9f0ff;border-color:#b7c9f3}

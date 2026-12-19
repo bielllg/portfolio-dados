@@ -240,7 +240,7 @@ html[lang=en] #stack [lang=pt-BR],html[lang=pt-BR] #stack [lang=en]{display:none
 }
 .light #stack{--edge:#25293842;--surface:#ffffff77;--accent:#946100}
 .stack-body{display:grid;grid-template-columns:29% 68%;gap:3%;align-items:center}
-#stack-title{font:400 clamp(48px,4.95vw,70px)/1.06 Anton;text-transform:uppercase;letter-spacing:-.02em;margin:22px 0 14px;max-width:none}
+#stack-title{font:400 clamp(48px,4.95vw,70px)/1.272 Anton;text-transform:uppercase;letter-spacing:-.02em;margin:22px 0 14px;max-width:none}
 .stack-intro small{letter-spacing:.18em;font-size:11px}
 .stack-intro p{font-size:16px;max-width:100%;margin:0 0 26px}
 #stack h3{font-size:16px;line-height:1.4}
@@ -488,7 +488,7 @@ html[lang=en] #projetos [lang=pt-BR],html[lang=pt-BR] #projetos [lang=en]{displa
 }
 #projetos .project-opening,#projetos .project-catalog{display:block}
 #projetos small{letter-spacing:.21em}
-#projetos h2{font-size:clamp(51px,6.1vw,88px);line-height:1.05;margin:17px 0 22px}
+#projetos h2{font-size:clamp(51px,6.1vw,88px);line-height:1.26;margin:17px 0 22px}
 .project-outline{display:block;color:transparent;-webkit-text-stroke:1.25px var(--showcase-ink)}
 #projetos .project-lead{font-weight:700;color:inherit;margin-bottom:8px}
 #projetos .project-opening p{max-width:68ch}
@@ -669,4 +669,24 @@ body:not(.light) #projetos .library-state>span[lang]{color:color-mix(in srgb,cur
 @media(max-width:370px){
  .folder-grid{grid-template-columns:1fr}
  .folder-face{min-height:125px}
+}
+
+
+/* Technologies and narrow-screen project details */
+.showcase-tools{
+ display:flex;flex-wrap:wrap;gap:7px;list-style:none;margin:0;padding:0;
+}
+.showcase-tools li{
+ padding:4px 8px;border:1px solid var(--showcase-line);border-radius:999px;
+ color:#bdc9e3;font-size:12px;line-height:1.35;
+}
+.light .showcase-tools li{color:#414a62}
+@media(max-width:560px){
+ .showcase-facts>div{grid-template-columns:minmax(0,1fr);gap:5px;padding:11px 0}
+ .library-meta .area-chips{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  column-gap:12px;row-gap:8px;align-items:start;
+ }
+ .library-meta .area-chips li{justify-self:start;max-width:100%;overflow-wrap:anywhere}
+ .library-meta .area-chips li:nth-child(even){justify-self:end;text-align:right}
 }

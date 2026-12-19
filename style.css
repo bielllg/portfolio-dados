@@ -705,3 +705,59 @@ body:not(.light) #projetos .showcase-copy>p{color:var(--project-muted)}
  .library-meta .area-chips li{justify-self:start;max-width:100%;overflow-wrap:anywhere}
  .library-meta .area-chips li:nth-child(even){justify-self:end;text-align:right}
 }
+
+/* Contact */
+:root{--theme-light-bg:#eee8e0}
+body.light{background:var(--theme-light-bg)}
+#contato{
+ display:block;background:var(--theme-light-bg);color:#13141c;
+ scroll-margin-top:72px;--contact-rule:#2c30443b;
+}
+html[lang=en] #contato [lang=pt-BR],html[lang=pt-BR] #contato [lang=en]{display:none}
+.contact-inner{width:min(84%,1160px);margin:auto;padding:clamp(60px,8vw,110px) 0 30px}
+#contact-title{
+ font:400 clamp(56px,7.1vw,104px)/1.01 Anton,sans-serif;
+ letter-spacing:-.025em;text-transform:uppercase;margin:0 0 25px;
+}
+#contato p{color:#42485b;max-width:none;margin:0}
+#contato .contact-intro{max-width:47ch;font-size:clamp(16px,1.7vw,19px)}
+.contact-channels{margin-top:clamp(32px,5.2vw,68px);border-top:1px solid #171821}
+.contact-channel{
+ display:grid;grid-template-columns:minmax(100px,32%) 1fr auto;
+ gap:14px;min-height:77px;padding:16px 12px;border-radius:0;
+ background:transparent;color:inherit;border-bottom:1px solid var(--contact-rule);
+}
+.contact-channel:hover{background:#e5dacc;color:#13141c}
+.contact-channel-name,.contact-return h3{font:400 clamp(24px,3vw,36px)/1.1 Anton,sans-serif;text-transform:uppercase}
+.contact-address{font:13px/1.55 monospace;overflow-wrap:anywhere;color:#3e465a}
+.contact-arrow{font-size:21px}
+.contact-return{
+ display:grid;grid-template-columns:1fr 1.25fr;gap:24px;
+ margin-top:26px;padding:clamp(18px,3vw,32px);border:1px solid var(--contact-rule);border-radius:13px;
+ background:#fff6;
+}
+#contato .contact-return p{font-size:14px;margin-top:10px}
+.contact-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.contact-fields label{display:grid;min-width:0;gap:7px;font-size:13px;font-weight:700}
+.contact-fields input{
+ width:100%;min-height:44px;padding:9px 10px;font:16px Arial,sans-serif;
+ border:1px solid #77798d;border-radius:6px;background:#fffb;color:#13141c;
+}
+.contact-fields input[aria-invalid=true]{border-color:#a22a32}
+#contato :focus-visible{outline:2px solid #1d46ba;outline-offset:3px}
+.contact-form button{
+ justify-content:space-between;gap:16px;margin-top:13px;padding:11px 13px;
+ border-radius:7px;background:#ffca26;color:#0f1015;font-size:14px;
+}
+.contact-form button:hover{background:#f5b909}
+.contact-feedback:empty{display:none}
+#contato .contact-signoff{font:12px/1.5 monospace;margin-top:clamp(36px,6vw,74px)}
+@media(max-width:710px){
+ #contato{scroll-margin-top:64px}
+ .contact-inner{width:calc(100% - 40px)}
+ .contact-return{grid-template-columns:1fr}
+ .contact-channel{grid-template-columns:1fr auto;gap:6px 12px;padding:12px 7px}
+ .contact-address{grid-area:2/1}
+ .contact-arrow{grid-area:1/2/3/3}
+}
+@media(max-width:400px){.contact-fields{grid-template-columns:1fr}}

@@ -3,12 +3,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gabriel Reis • Portfólio em Dados</title>
-<link rel="stylesheet" href="style.css?v=project-colors">
+<link rel="stylesheet" href="style.css?v=contact1">
 <header>
 
 
 <strong class="site-name">Gabriel Reis</strong>
-<nav id="site-nav"><a href="#" aria-current="page">Sobre</a><a href="#stack">Stack</a><a href="#projetos">Projetos</a><button>Contato</button></nav>
+<nav id="site-nav"><a href="#" aria-current="page">Sobre</a><a href="#stack">Stack</a><a href="#projetos">Projetos</a><a href="#contato">Contato</a></nav>
 <div class="header-controls"><div class="languages" aria-label="Idioma"><button type="button" aria-pressed="true" lang="pt-BR">PT</button><button type="button" aria-pressed="false" lang="en">EN</button></div><button id="theme" type="button" aria-label="Alternar tema" aria-pressed="false">☼</button></div>
 <button id="menu" aria-expanded="false" aria-controls="site-nav">Menu</button>
 </header>
@@ -113,6 +113,35 @@
   </div>
  </section>
 </section>
+<section id="contato" aria-labelledby="contact-title">
+ <div class="contact-inner">
+  <h2 id="contact-title"><span lang="pt-BR">Vamos<br>conversar</span><span lang="en">Let’s<br>talk</span></h2>
+  <p class="contact-intro"><span lang="pt-BR">Tem um projeto, uma vaga ou uma ideia? Me escreva ou deixe seu WhatsApp para eu entrar em contato.</span><span lang="en">Have a project, an opportunity or an idea? Send me a message or leave your WhatsApp number so I can get in touch.</span></p>
+  <div class="contact-channels">
+   <a class="contact-channel" id="contact-email" href="mailto:g.leonardo2008@gmail.com">
+    <span class="contact-channel-name">E-mail</span><span class="contact-address">g.leonardo2008@gmail.com</span><span class="contact-arrow" aria-hidden="true">↗</span>
+   </a>
+   <a class="contact-channel" href="https://www.linkedin.com/in/gabriel-reis-a09373358/" target="_blank" rel="noopener noreferrer">
+    <span class="contact-channel-name">LinkedIn</span><span class="contact-address">linkedin.com/in/gabriel-reis-a09373358</span><span class="contact-arrow" aria-hidden="true">↗</span>
+   </a>
+  </div>
+  <div class="contact-return">
+   <div>
+    <h3><span lang="pt-BR">Deixe seu WhatsApp</span><span lang="en">Leave your WhatsApp number</span></h3>
+    <p id="contact-help"><span lang="pt-BR">O botão abre um rascunho no seu aplicativo de e-mail. Revise e envie para eu poder te chamar.</span><span lang="en">The button opens a draft in your email app. Review it and send it so I can reach you.</span></p>
+   </div>
+   <form class="contact-form" aria-describedby="contact-help">
+    <div class="contact-fields">
+     <label><span lang="pt-BR">Seu nome</span><span lang="en">Your name</span><input name="name" autocomplete="name" required maxlength="100"></label>
+     <label>WhatsApp<input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+55 (00) 00000-0000" required maxlength="28"></label>
+    </div>
+    <button type="submit"><span lang="pt-BR">Preparar e-mail</span><span lang="en">Prepare email</span><span aria-hidden="true">↗</span></button>
+    <p class="contact-feedback" aria-live="polite"></p>
+   </form>
+  </div>
+  <p class="contact-signoff">Gabriel Reis <span aria-hidden="true">·</span> <span lang="pt-BR">Portfólio de dados</span><span lang="en">Data portfolio</span></p>
+ </div>
+</section>
 <dialog><h3></h3><p></p><form method="dialog"><button class="primary">Fechar</button></form></dialog>
 <script>
 const menu=document.querySelector('#menu'), nav=document.querySelector('nav'), modal=document.querySelector('dialog')
@@ -125,6 +154,10 @@ document.addEventListener('keydown',event=>{
 })
 document.querySelectorAll('nav > button, footer button').forEach(button=>button.onclick=()=>{
  if(nav.classList.contains('open'))menu.click()
+ if(button.matches('.actions .primary')){
+  window.location.hash = 'contato'
+  return
+ }
  const label=button.dataset.label || button.textContent.trim()
  modal.querySelector('h3').textContent=label
  modal.querySelector('p').textContent=['Currículo','Resume'].includes(label)?'O PDF ainda não foi adicionado.':label==='Enviar e-mail'?'O endereço de e-mail ainda não foi adicionado.':['GitHub','LinkedIn'].includes(label)?'O link do perfil ainda não foi adicionado.':label==='Sobre'?document.querySelector('section p').textContent:'Esta seção está em construção.'
@@ -153,7 +186,7 @@ window.addEventListener('resize',updateNavigation)
 updateNavigation()
 const translations=[
  ['nav a','About'],['nav a[href="#projetos"]','Projects'],
- ['nav > button:nth-of-type(1)','Contact'],
+ ['nav a[href="#contato"]','Contact'],
  ['small','Data portfolio'],['h2','Data Analyst • Business Intelligence'],
  ['section p','As a Data Analyst, I go beyond showing what changed to investigate what drove the change. I use SQL and Python to explore data, and Power BI and DAX to build dashboards that show where and why metrics changed.'],
  ['.actions button:nth-child(2) span','Résumé<em>Portuguese · PDF</em>']
@@ -201,6 +234,39 @@ const usageObserver = new IntersectionObserver(([entry]) => {
 usageObserver.observe(usageChart)
 nav.querySelector('[href="#stack"]').addEventListener('click', () => {
  if (location.hash === '#stack' && usageChart.getBoundingClientRect().top < innerHeight) playUsageChart()
+})
+
+const contactForm = document.querySelector('.contact-form')
+const contactPhone = contactForm.elements.phone
+const contactFeedback = contactForm.querySelector('.contact-feedback')
+contactPhone.addEventListener('input', () => {
+ contactPhone.removeAttribute('aria-invalid')
+ contactFeedback.textContent = ''
+})
+contactForm.addEventListener('submit', event => {
+ event.preventDefault()
+ const english = document.documentElement.lang === 'en'
+ const name = contactForm.elements.name.value.trim()
+ const phone = contactPhone.value.trim()
+ const digits = phone.replace(/[^0-9]/g, '')
+ if (!/^[+0-9 ().-]+$/.test(phone) || digits.length < 8 || digits.length > 15) {
+  contactPhone.setAttribute('aria-invalid','true')
+  contactFeedback.textContent = english ? 'Enter a valid WhatsApp number with area code.' : 'Digite um WhatsApp válido com DDD.'
+  contactPhone.focus()
+  return
+ }
+ if (!name) {
+  contactForm.elements.name.focus()
+  contactFeedback.textContent = english ? 'Enter your name.' : 'Digite seu nome.'
+  return
+ }
+ const subject = english ? 'Portfolio contact via WhatsApp' : 'Contato pelo portfólio via WhatsApp'
+ const greeting = english ? 'Hi Gabriel! Please contact me on WhatsApp.' : 'Oi, Gabriel! Pode me chamar pelo WhatsApp.'
+ const body = [greeting, '', (english ? 'Name' : 'Nome') + ': ' + name, 'WhatsApp: ' + phone].join(String.fromCharCode(13, 10))
+ const recipient = document.getElementById('contact-email').href
+ const draft = recipient + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body)
+ contactFeedback.textContent = english ? 'Review and send the draft in your email app.' : 'Revise e envie o rascunho no seu aplicativo de e-mail.'
+ window.location.href = draft
 })
 </script>
 <script src="scene.bundle.js?v=flow6"></script>

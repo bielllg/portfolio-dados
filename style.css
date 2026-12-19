@@ -761,3 +761,18 @@ html[lang=en] #contato [lang=pt-BR],html[lang=pt-BR] #contato [lang=en]{display:
  .contact-arrow{grid-area:1/2/3/3}
 }
 @media(max-width:400px){.contact-fields{grid-template-columns:1fr}}
+
+.contact-fields{gap:16px}
+.contact-fields label{gap:9px;font-size:14px}
+.contact-fields input{min-height:49px;padding:11px 12px;border-radius:8px;background:#fffdf9}
+.contact-submit{display:flex;align-items:center;flex-wrap:wrap;gap:10px 16px;margin-top:16px}
+.contact-submit button{margin:0;min-height:44px}
+.contact-submit button:disabled{opacity:.65;cursor:wait}
+#contato #contact-privacy{flex:1;min-width:min(100%,215px);margin:0;font-size:12px}
+#contato .contact-feedback:not(:empty){border-radius:7px;padding:9px 11px}
+#contato .contact-feedback[data-status=success]{color:#15583a;background:#ddf0e1}
+#contato .contact-feedback[data-status=error]{color:#852b32;background:#f9e4e1}
+@media(max-width:560px){
+ .contact-fields{grid-template-columns:1fr}
+ .contact-submit button{width:100%}
+}

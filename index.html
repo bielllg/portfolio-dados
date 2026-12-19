@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gabriel Reis • Portfólio em Dados</title>
-<link rel="stylesheet" href="style.css?v=contact1">
+<link rel="stylesheet" href="style.css?v=contact-direct">
 <header>
 
 
@@ -128,15 +128,19 @@
   <div class="contact-return">
    <div>
     <h3><span lang="pt-BR">Deixe seu WhatsApp</span><span lang="en">Leave your WhatsApp number</span></h3>
-    <p id="contact-help"><span lang="pt-BR">O botão abre um rascunho no seu aplicativo de e-mail. Revise e envie para eu poder te chamar.</span><span lang="en">The button opens a draft in your email app. Review it and send it so I can reach you.</span></p>
+    <p id="contact-help"><span lang="pt-BR">Envie seu nome e WhatsApp para eu poder te chamar.</span><span lang="en">Send your name and WhatsApp number so I can get in touch.</span></p>
    </div>
-   <form class="contact-form" aria-describedby="contact-help">
+   <form class="contact-form" method="post" aria-describedby="contact-help contact-privacy">
     <div class="contact-fields">
      <label><span lang="pt-BR">Seu nome</span><span lang="en">Your name</span><input name="name" autocomplete="name" required maxlength="100"></label>
      <label>WhatsApp<input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+55 (00) 00000-0000" required maxlength="28"></label>
     </div>
-    <button type="submit"><span lang="pt-BR">Preparar e-mail</span><span lang="en">Prepare email</span><span aria-hidden="true">↗</span></button>
-    <p class="contact-feedback" aria-live="polite"></p>
+    <div hidden><input name="website" tabindex="-1" autocomplete="off" aria-hidden="true"></div>
+    <div class="contact-submit">
+     <button type="submit"><span lang="pt-BR">Enviar contato</span><span lang="en">Send contact</span><span aria-hidden="true">↗</span></button>
+     <p id="contact-privacy"><span lang="pt-BR">Nome e telefone são enviados via FormSubmit para que eu possa responder.</span><span lang="en">Your name and number are sent via FormSubmit so I can respond.</span></p>
+    </div>
+    <p class="contact-feedback" role="status" aria-live="polite"></p>
    </form>
   </div>
   <p class="contact-signoff">Gabriel Reis <span aria-hidden="true">·</span> <span lang="pt-BR">Portfólio de dados</span><span lang="en">Data portfolio</span></p>
@@ -243,7 +247,7 @@ contactPhone.addEventListener('input', () => {
  contactPhone.removeAttribute('aria-invalid')
  contactFeedback.textContent = ''
 })
-contactForm.addEventListener('submit', event => {
+contactForm.addEventListener('submit', async event => {
  event.preventDefault()
  const english = document.documentElement.lang === 'en'
  const name = contactForm.elements.name.value.trim()
@@ -260,13 +264,33 @@ contactForm.addEventListener('submit', event => {
   contactFeedback.textContent = english ? 'Enter your name.' : 'Digite seu nome.'
   return
  }
- const subject = english ? 'Portfolio contact via WhatsApp' : 'Contato pelo portfólio via WhatsApp'
- const greeting = english ? 'Hi Gabriel! Please contact me on WhatsApp.' : 'Oi, Gabriel! Pode me chamar pelo WhatsApp.'
- const body = [greeting, '', (english ? 'Name' : 'Nome') + ': ' + name, 'WhatsApp: ' + phone].join(String.fromCharCode(13, 10))
- const recipient = document.getElementById('contact-email').href
- const draft = recipient + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body)
- contactFeedback.textContent = english ? 'Review and send the draft in your email app.' : 'Revise e envie o rascunho no seu aplicativo de e-mail.'
- window.location.href = draft
+ const button = contactForm.querySelector('button[type=submit]')
+ if (button.disabled || contactForm.elements.website.value) return
+ button.disabled = true
+ contactForm.setAttribute('aria-busy','true')
+ contactFeedback.removeAttribute('data-status')
+ contactFeedback.textContent = english ? 'Sending…' : 'Enviando…'
+ const recipient = document.getElementById('contact-email').getAttribute('href').slice(7)
+ try {
+  const response = await fetch('https://formsubmit.co/ajax/' + recipient, {
+   method:'POST',
+   headers:{'Content-Type':'application/json','Accept':'application/json'},
+   signal:AbortSignal.timeout(15000),
+   body:JSON.stringify({Nome:name, WhatsApp:phone, _subject:'Novo contato pelo portfólio', _captcha:'false'})
+  })
+  const result = await response.json()
+  if (!response.ok || ![true,'true'].includes(result.success)) throw new Error('Submission rejected')
+  contactForm.reset()
+  contactFeedback.dataset.status = 'success'
+  contactFeedback.textContent = english ? 'Contact sent! Thanks. I’ll get in touch on WhatsApp.' : 'Contato enviado! Obrigado. Vou te chamar pelo WhatsApp.'
+ } catch {
+  contactFeedback.dataset.status = 'error'
+  contactFeedback.textContent = english ? 'Could not send your contact. Try again or use the email link above.' : 'Não foi possível enviar. Tente novamente ou use o link de e-mail acima.'
+ } finally {
+  button.disabled = false
+  contactForm.removeAttribute('aria-busy')
+ }
+
 })
 </script>
 <script src="scene.bundle.js?v=flow6"></script>

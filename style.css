@@ -714,7 +714,7 @@ body.light{background:var(--theme-light-bg)}
  scroll-margin-top:72px;--contact-rule:#2c30443b;
 }
 html[lang=en] #contato [lang=pt-BR],html[lang=pt-BR] #contato [lang=en]{display:none}
-.contact-inner{width:min(84%,1160px);margin:auto;padding:clamp(60px,8vw,110px) 0 30px}
+.contact-inner{zoom:.9;width:min(84%,1160px);margin:auto;padding:clamp(60px,8vw,110px) 0 30px}
 #contact-title{
  font:400 clamp(56px,7.1vw,104px)/1.01 Anton,sans-serif;
  letter-spacing:-.025em;text-transform:uppercase;margin:0 0 25px;

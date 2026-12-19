@@ -2,12 +2,22 @@ import * as T from 'three'
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js'
 
 const host = document.querySelector('.contact-robot')
+function showFallback(){
+ const image=host.querySelector('img')
+ const still=image.src
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+ const update=()=>{image.src=reduced.matches?still:'contact-motion.webp'}
+ image.onerror=()=>{image.onerror=null;image.src=still}
+ reduced.addEventListener('change',update)
+ update()
+}
 const observer = new IntersectionObserver(([entry]) => {
  if (!entry.isIntersecting) return
  observer.disconnect()
  const canvas = document.createElement('canvas')
  const context = canvas.getContext('webgl2', {alpha:true, antialias:true})
  if (context) draw(canvas, context)
+ else showFallback()
 }, {rootMargin:'180px'})
 observer.observe(host)
 
@@ -93,7 +103,7 @@ function draw(canvas, context) {
    box(p,x,y-h/2+j*h/4,z+1,w,h*.023,.6,ice)
   }
  }
- const robot=group(scene,200,170,0)
+ const robot=group(scene,240,170,0)
  robot.scale.setScalar(1.2)
  robot.rotation.y=-.075
  function limb(p,x,y,u,v,w,z){
@@ -149,6 +159,7 @@ function draw(canvas, context) {
  box(torso,0,-35,18,51,5,3,navy)
  box(torso,-8,-35,20,32,3,2,aqua)
  for(let i=0;i<4;i++)disc(torso,0,-80-i*3,0,11,2.7,i%2?navy:0x081227)
+ const eyes=[]
  const head=group(torso,0,-115,2)
  ball(head,0,0,0,29,29,29,0x10203c)
  // Spherical shell sectors leave the glass face exposed.
@@ -160,8 +171,10 @@ function draw(canvas, context) {
  }
  for(const s of [-1,1]){
   for(const [j,c] of [blue,teal,steel].entries())disc(head,s*(29+j*2),0,0,10-j*2,3,c).rotation.z=Math.PI/2
-  ball(head,s*9,0,28,2.6,4,2,aqua)
-  glow(head,s*9,0,32,23,23,aqua,.68)
+  const eye=group(head,s*9,0,28)
+  eyes.push(eye)
+  ball(eye,0,0,0,2.6,4,2,aqua)
+  glow(eye,0,0,4,23,23,aqua,.68)
   line(head,[[s*16,-20],[s*23,-33],[s*31,-25]],7,steel,.85)
   for(const [x,y] of [[23,-33],[31,-25]])ball(head,s*x,y,7,2.3,2.3,2.3,steel)
  }
@@ -170,6 +183,7 @@ function draw(canvas, context) {
  line(head,[[-19,20],[-11,14],[-3,17],[7,15],[18,6]],30,gold,1.3)
  arrow(head,18,6,30,-.7,gold,7)
  glow(head,4,14,32,42,14,gold,.34)
+ let pointingHand,elbow
  for(const [x,y,u,v,a,b] of [[-51,-51,-71,-2,-91,39],[27,-64,69,-37,35,-1]]){
   const upper=limb(robot,x,y,u,v,21,1)
   const lower=limb(robot,u,v,a,b,17,9)
@@ -185,6 +199,12 @@ function draw(canvas, context) {
   }
   line(lower,[[-5,12],[-2,8],[2,10],[6,5]],12,gold,.85)
   const hand=group(robot,a,b,25,a<0?-.43:-1.19)
+  if(a<0){
+   elbow=group(robot,u,v,0)
+   elbow.attach(lower)
+   elbow.attach(hand)
+   pointingHand=hand
+  }
   box(hand,0,4,0,16,14,10,blue,4)
   if(a>0)box(hand,0,4,5,10,9,1,gold).scale.set(.9,.9,1)
   box(hand,0,4,6,7,6,1,steel)
@@ -194,7 +214,7 @@ function draw(canvas, context) {
    for(let k=0;k<(thumb?2:3);k++){
     const curl=a<0&&j>0&&!thumb
     box(finger,0,k*5,curl?-k*3:0,3.6,4.7,4,k%2?navy:blue,1.4).rotation.x=curl?.7:0
-    if(curl && k===1)break
+    if(curl && k===0)break
    }
   }
  }
@@ -219,21 +239,21 @@ function draw(canvas, context) {
    glow(scene,x,y,-59,20,20,c)
   }
  }
- for(const [x,y] of [[-19,102],[327,155]]){
+ for(const [x,y] of [[-19,102],[363,155]]){
   const p=tile(x,y)
   line(p,[[-14,9],[-5,-2],[3,4],[14,-9]],5,teal,1)
   for(const [u,v] of [[-14,9],[-5,-2],[3,4],[14,-9]])ball(p,u,v,5,2,2,2,u===14?gold:steel)
  }
- for(const [x,y] of [[47,146],[431,103]]){
+ for(const [x,y] of [[72,146],[431,103]]){
   const p=tile(x,y)
   for(let j=0;j<8;j++)ball(p,j*3.5-13,7-j*2+Math.sin(j*4)*5,5,2,2,2,j%2?gold:steel)
  }
- grid(tile(25,229),0,0,5,29,22,0x425a74)
- bars(tile(315,228),-11,11,5,[steel,teal,gold,steel],7,24)
- const pie=tile(273,33)
+ grid(tile(45,229),0,0,5,29,22,0x425a74)
+ bars(tile(344,228),-11,11,5,[steel,teal,gold,steel],7,24)
+ const pie=tile(311,33)
  for(let j=0;j<3;j++)mesh(pie,new T.CylinderGeometry(12,12,2,36,1,false,j*2.094,2.06),[gold,blue,teal][j],0,0,5).rotation.x=Math.PI/2
  for(let j=0;j<3;j++)box(pie,34,5*j-5,0,17-j*2,1,1,steel)
- const db=group(scene,59,72,-50)
+ const db=group(scene,81,72,-50)
  db.rotation.x=.29
  for(let j=-1;j<=1;j++){
   disc(db,0,15*j,0,23,13,blue)
@@ -242,18 +262,25 @@ function draw(canvas, context) {
  glow(db,0,0,24,88,86,0x388aff,.36)
  const sheet=group(scene,-5,182,-45)
  grid(sheet,0,0,0,42,39,0x09915c)
- const chart=group(scene,352,82,-45)
+ const chart=group(scene,376,82,-45)
  for(let i=0;i<4;i++)box(chart,-20+i*13,9-i*5,0,10,15+i*10,6,gold,2)
  glow(chart,2,0,9,99,85,gold,.28)
  const code=group(scene,399,186,-44)
  for(const s of [-1,1])line(code,[[s*12,-11],[s*23,0],[s*12,11]],0,s===1?gold:steel,3)
  line(code,[[-6,16],[6,-16]],0,aqua,2)
  for(let j=0;j<2;j++)bars(scene,98+j*245,51+j*188,-50,[blue,steel,teal,steel],4,19)
- line(scene,[[74,259],[74,281]],1,gold,1.4)
- line(scene,[[66,274],[74,282],[82,274]],1,gold,1.4)
- glow(scene,74,276,4,37,40,gold)
+ const pointer=group(scene,108,259,4,-.72)
+ for(const [depth,radius,color] of [[0,3.6,0xa06312],[4,2.25,gold]]){
+  line(pointer,[[0,0],[0,30]],depth,color,radius)
+  for(const side of [-1,1]){
+   line(pointer,[[side*11,19],[0,30]],depth,color,radius)
+   ball(pointer,side*11,19,depth,radius,radius,radius,color)
+  }
+  for(const y of [0,30])ball(pointer,0,y,depth,radius,radius,radius,color)
+ }
+ glow(pointer,0,21,8,51,54,gold,.46)
  const floating=[...tiles,db,sheet,chart,code].map((object,i)=>({
-  object, origin:object.position.clone(), speed:.84+(i%5)*.092, phase:i*2.4
+  object, origin:object.position.clone(), speed:Math.PI/3, phase:i*2.4
  }))
  const reduced=matchMedia('(prefers-reduced-motion: reduce)')
  let frame,last=0,visible=false
@@ -264,12 +291,20 @@ function draw(canvas, context) {
   if(now && now-last<50)return
   last=now
   const t=reduced.matches?0:now/1000
-  head.rotation.y=.17*Math.sin(t*1.4)
-  torso.rotation.z=.19+.022*Math.sin(t*1.6)
+  const cycle=t*Math.PI/3
+  const blink=Math.exp(-(((t%6-3.6)/.092)**2))
+  for(const eye of eyes)eye.scale.y=1-.94*blink
+  const gesture=((1-Math.cos(cycle*2))/2)**3
+  elbow.rotation.z=.072*gesture
+  pointingHand.rotation.z=-.5+.16*gesture
+  pointer.position.set(108-3*gesture,-259-5*gesture,4)
+  pointer.scale.setScalar(1+.05*gesture)
+  head.rotation.y=.14*Math.sin(cycle)
+  torso.rotation.z=.19+.022*Math.sin(cycle*2)
   floating.forEach(({object,origin,speed,phase})=>{
    const wave=t*speed+phase
-   object.position.x=origin.x+1.6*Math.sin(wave*.7)
-   object.position.y=origin.y+5*Math.sin(wave)
+   object.position.x=origin.x+2.5*Math.sin(wave)
+   object.position.y=origin.y+8*Math.sin(wave)+1.4*Math.sin(2*wave+phase)
    object.rotation.z=.028*Math.cos(wave)
   })
   renderer.render(scene,camera)
@@ -280,7 +315,7 @@ function draw(canvas, context) {
   if(visible)render(0)
  }).observe(host)
  reduced.addEventListener('change',()=>{cancelAnimationFrame(frame);render(0)})
- canvas.addEventListener('webglcontextlost',()=>{cancelAnimationFrame(frame);canvas.remove()})
+ canvas.addEventListener('webglcontextlost',()=>{visible=false;cancelAnimationFrame(frame);canvas.remove();showFallback()})
  visible=true
  render(0)
  host.append(canvas)

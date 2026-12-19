@@ -2,24 +2,128 @@ import * as T from 'three'
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js'
 
 const host = document.querySelector('.contact-robot')
-function showFallback(){
- const image=host.querySelector('img')
- const still=image.src
- const reduced=matchMedia('(prefers-reduced-motion: reduce)')
- const update=()=>{image.src=reduced.matches?still:'contact-motion.webp'}
- image.onerror=()=>{image.onerror=null;image.src=still}
- reduced.addEventListener('change',update)
- update()
+const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+const toggle=document.querySelector('.robot-motion')
+const image=host.querySelector('img')
+const still=image.src
+let playing=!reduced.matches
+let visible=false, frame=0, last=0, elapsed=0, paint
+const gaze=new T.Vector2(), target=new T.Vector2()
+
+function center(){
+ target.set(0,0)
 }
-const observer = new IntersectionObserver(([entry]) => {
- if (!entry.isIntersecting) return
- observer.disconnect()
- const canvas = document.createElement('canvas')
- const context = canvas.getContext('webgl2', {alpha:true, antialias:true})
- if (context) draw(canvas, context)
- else showFallback()
-}, {rootMargin:'180px'})
-observer.observe(host)
+window.addEventListener('pointermove',event=>{
+ if(!visible || !playing || event.pointerType==='touch')return
+ const rect=host.getBoundingClientRect()
+ const x=event.clientX-rect.left-rect.width*.523
+ const y=event.clientY-rect.top-rect.height*.198
+ target.set(Math.tanh(x/(rect.width*.55)),Math.tanh(y/(rect.height*.8)))
+},{passive:true})
+document.documentElement.addEventListener('pointerleave',center)
+window.addEventListener('blur',center)
+
+function tick(now){
+ if(!visible || !playing)return
+ frame=requestAnimationFrame(tick)
+ if(last && now-last<30)return
+ const dt=last?Math.min(.1,(now-last)/1000):0
+ elapsed+=dt
+ last=now
+ gaze.lerp(target,1-Math.exp(-5*dt))
+ const blink=Math.exp(-(((elapsed%6-3.6)/.105)**2))
+ paint(elapsed,1-.94*blink)
+}
+function sync(){
+ cancelAnimationFrame(frame)
+ last=0
+ toggle.hidden=!reduced.matches
+ toggle.setAttribute('aria-pressed',String(playing))
+ if(!paint)return
+ if(!playing){
+  center()
+  gaze.set(0,0)
+  paint(0,1)
+ }
+ if(visible && playing)frame=requestAnimationFrame(tick)
+}
+toggle.addEventListener('click',()=>{playing=!playing;sync()})
+reduced.addEventListener('change',()=>{playing=!reduced.matches;sync()})
+
+// Composite the separately rendered head over the moving body on devices without WebGL.
+function useLayers(){
+ const face=document.createElement('canvas')
+ face.width=face.height=300
+ face.className='robot-face'
+ const ctx=face.getContext('2d')
+ const head=new Image()
+ const body=new Image()
+ let ready=false
+ function update(t,openness){
+  if(!playing || !ready){
+   if(image.src!==still)image.src=still
+   face.remove()
+   return
+  }
+  if(!face.isConnected){
+   image.src=body.src
+   host.append(face)
+  }
+  const cycle=t*Math.PI/3
+  ctx.clearRect(0,0,300,300)
+  ctx.save()
+  ctx.translate(150+5*gaze.x-5*Math.sin(2*cycle),150+4*gaze.y)
+  ctx.rotate(.055*gaze.x-.022*Math.sin(2*cycle)+.014*Math.sin(cycle))
+  ctx.drawImage(head,-150,-150)
+  ctx.translate(-6+6*gaze.x+4*Math.sin(cycle),7+5*gaze.y)
+  ctx.rotate(-.19)
+  ctx.shadowColor='#47faff'
+  ctx.shadowBlur=16*openness
+  ctx.fillStyle='#87ffff'
+  for(const x of [-24,24]){
+   ctx.beginPath()
+   ctx.ellipse(x,0,7,11*openness,0,0,Math.PI*2)
+   ctx.fill()
+  }
+  ctx.restore()
+ }
+ head.src='contact-head.webp'
+ body.src='contact-body.webp'
+ Promise.all([head.decode(),body.decode()]).then(()=>{ready=true}).catch(()=>{
+  const motion=new URL('contact-motion.webp',document.baseURI).href
+  paint=()=>{
+   const src=playing?motion:still
+   if(image.src!==src)image.src=src
+  }
+  sync()
+ })
+ return update
+}
+function mount(){
+ const canvas=document.createElement('canvas')
+ try{
+  const context=canvas.getContext('webgl2',{alpha:true,antialias:true})
+  if(context){
+   paint=draw(canvas,context)
+   paint(0,1)
+   host.append(canvas)
+   canvas.addEventListener('webglcontextlost',()=>{
+    canvas.remove()
+    paint=useLayers()
+    sync()
+   },{once:true})
+   return
+  }
+ }catch(error){console.warn('3D contact scene unavailable',error)}
+ paint=useLayers()
+}
+new IntersectionObserver(entries=>{
+ visible=entries.at(-1).isIntersecting
+ if(visible && !paint)mount()
+ if(!visible)center()
+ sync()
+}).observe(host)
+sync()
 
 function draw(canvas, context) {
  const renderer = new T.WebGLRenderer({canvas, context, alpha:true, antialias:true})
@@ -282,24 +386,20 @@ function draw(canvas, context) {
  const floating=[...tiles,db,sheet,chart,code].map((object,i)=>({
   object, origin:object.position.clone(), speed:Math.PI/3, phase:i*2.4
  }))
- const reduced=matchMedia('(prefers-reduced-motion: reduce)')
- let frame,last=0,visible=false
- function render(now){
-  if(!visible)return
-  frame=0
-  if(!reduced.matches)frame=requestAnimationFrame(render)
-  if(now && now-last<50)return
-  last=now
-  const t=reduced.matches?0:now/1000
+ return function render(t,openness){
   const cycle=t*Math.PI/3
-  const blink=Math.exp(-(((t%6-3.6)/.092)**2))
-  for(const eye of eyes)eye.scale.y=1-.94*blink
+  for(const [i,eye] of eyes.entries()){
+   eye.scale.y=openness
+   eye.position.x=(i?9:-9)+1.65*gaze.x
+   eye.position.y=-1.35*gaze.y
+  }
   const gesture=((1-Math.cos(cycle*2))/2)**3
   elbow.rotation.z=.072*gesture
   pointingHand.rotation.z=-.5+.16*gesture
   pointer.position.set(108-3*gesture,-259-5*gesture,4)
   pointer.scale.setScalar(1+.05*gesture)
-  head.rotation.y=.14*Math.sin(cycle)
+  head.rotation.y=.14*gaze.x+.065*Math.sin(cycle)
+  head.rotation.x=.105*gaze.y
   torso.rotation.z=.19+.022*Math.sin(cycle*2)
   floating.forEach(({object,origin,speed,phase})=>{
    const wave=t*speed+phase
@@ -309,14 +409,4 @@ function draw(canvas, context) {
   })
   renderer.render(scene,camera)
  }
- new IntersectionObserver(([e])=>{
-  cancelAnimationFrame(frame)
-  visible=e.isIntersecting
-  if(visible)render(0)
- }).observe(host)
- reduced.addEventListener('change',()=>{cancelAnimationFrame(frame);render(0)})
- canvas.addEventListener('webglcontextlost',()=>{visible=false;cancelAnimationFrame(frame);canvas.remove();showFallback()})
- visible=true
- render(0)
- host.append(canvas)
 }

@@ -649,14 +649,16 @@ html[lang=en] #projetos [lang=pt-BR],html[lang=pt-BR] #projetos [lang=en]{displa
 
 .library-meta{
  margin-top:25px;padding-top:17px;border-top:1px solid var(--showcase-line);
- color:#b4bfd2;
+ color:#cbd2e0;
+ border-top-color:color-mix(in srgb,var(--showcase-line),#ffffff52 30%);
 }
 .library-meta .area-chips{margin:0;gap:7px}
-.library-meta .area-chips li{font-size:12px;background:#778ab00a}
+.library-meta .area-chips li{font-size:12px;background:#778ab00a;border-color:color-mix(in srgb,var(--showcase-line),#ffffff52 30%)}
 .library-meta .project-method{margin-top:13px;font-size:13px}
 .library-meta .project-method summary{padding:3px 0;width:fit-content}
-#projetos .library-meta .project-method p{max-width:74ch;font-size:13px;line-height:1.6;margin-top:8px}
-.light .library-meta{color:#464f67}
+#projetos .library-meta .project-method p{color:inherit;max-width:74ch;font-size:13px;line-height:1.6;margin-top:8px}
+.light .library-meta{color:#464f67;border-top-color:var(--showcase-line)}
+.light .library-meta .area-chips li{border-color:var(--showcase-line)}
 .light .showcase-facts dt,.light .showcase-media figcaption{color:#515975}
 @media(max-width:760px){
  #projetos .showcase-card{grid-template-columns:minmax(0,1fr);gap:22px;padding:24px 0 10px}

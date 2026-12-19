@@ -493,7 +493,7 @@ html[lang=en] #projetos [lang=pt-BR],html[lang=pt-BR] #projetos [lang=en]{displa
 #projetos .project-lead{font-weight:700;color:inherit;margin-bottom:8px}
 #projetos .project-opening p{max-width:68ch}
 .project-featured{margin-top:42px}
-.project-featured>h3{font-size:15px;text-transform:uppercase;letter-spacing:.05em;margin:0 0 14px}
+.project-featured>h3{font-size:15px;text-transform:uppercase;letter-spacing:.05em;margin:0 0 24px}
 #projetos .project-grid{gap:16px}
 .showcase-card{
  min-width:0;display:flex;flex-direction:column;
@@ -520,20 +520,10 @@ html[lang=en] #projetos [lang=pt-BR],html[lang=pt-BR] #projetos [lang=en]{displa
 #projetos a:hover{text-decoration:underline;text-underline-offset:4px}
 .showcase-empty{min-height:275px;background:linear-gradient(155deg,#8496c00b,transparent),var(--showcase-panel)}
 .project-catalog{margin-top:75px;padding-top:40px;border-top:1px solid var(--showcase-line)}
-.folder-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin-top:40px}
-.project-folder{
- isolation:isolate;position:relative;display:grid;grid-template-rows:1fr auto auto;gap:10px;
- border-radius:15px;padding:18px;color:#1c2140;
- background:linear-gradient(155deg,var(--folder-light),var(--folder-color));
- border:1px solid #fff8;box-shadow:inset 0 1px #fff8,0 7px 18px #0002;
- --folder-light:#ffe186;--folder-color:#ffca38;
+.folder-grid{
+ display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+ gap:18px;margin-top:28px;
 }
-.project-folder::before{
- content:"";position:absolute;z-index:-1;top:-14px;left:11px;width:49%;height:24px;
- background:var(--folder-light);border-radius:13px 15px 0 0;transform:skewX(19deg);
-}
-.project-folder:nth-child(2){--folder-light:#fffbf2;--folder-color:#eee3d7}
-.project-folder:nth-child(3){--folder-light:#cad3ff;--folder-color:#a6a5f4}
 .project-folder h3{display:flex;align-items:flex-start;gap:10px;font-size:17px;line-height:1.16}
 .project-folder h3>span[aria-hidden]{font-size:30px;line-height:.9}
 #projetos .project-folder p{color:#29263b;font-size:13px;line-height:1.4}
@@ -545,25 +535,24 @@ html[lang=en] #projetos [lang=pt-BR],html[lang=pt-BR] #projetos [lang=en]{displa
 @media(max-width:850px){
  #projetos .project-grid,.folder-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
  .showcase-empty{min-height:140px}
- #projetos .folder-grid{row-gap:28px}
+ #projetos .folder-grid{row-gap:24px}
 }
 @media(max-width:560px){
  #projetos{width:calc(100% - 40px)}
  #projetos .project-grid{grid-template-columns:1fr}
  .showcase-cover{height:195px}
  .project-catalog{margin-top:48px}
- .project-folder{padding:12px}
  .project-folder h3{font-size:14px;overflow-wrap:anywhere}
  .project-folder h3>span[aria-hidden]{display:none}
 }
 
 
 /* Full-width project features */
-#projetos .project-grid{grid-template-columns:minmax(0,1fr);gap:0}
+#projetos .project-grid{grid-template-columns:minmax(0,1fr);gap:clamp(24px,3.6vw,54px)}
 #projetos .showcase-card{
  display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);
  align-items:center;gap:clamp(24px,5vw,70px);
- padding:32px 0 44px;background:none;border:0;border-radius:0;
+ padding:34px 0 12px;background:none;border:0;border-radius:0;
 }
 #projetos .showcase-card+.showcase-card{border-top:1px solid var(--showcase-line)}
 .showcase-media{min-width:0;margin:0}
@@ -594,38 +583,87 @@ html[lang=en] #projetos [lang=pt-BR],html[lang=pt-BR] #projetos [lang=en]{displa
  font-size:12px;font-weight:700;white-space:nowrap;
 }
 .construction-label::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
-#projetos .library-state{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin-top:12px;font-size:14px}
+#projetos .library-state{display:flex;flex-wrap:wrap;align-items:center;gap:9px 13px;margin-top:19px;font-size:14px;line-height:1.65}
 .project-catalog{margin-top:48px}
-.folder-grid{margin-top:47px;gap:17px}
-.project-folder{
- --folder-front:#ffcb4d;--folder-back:#d39a29;
- --folder-rim:#ffe596;
- transform:none;isolation:auto;
- padding:25px 16px 15px;min-height:170px;border:1px solid var(--folder-rim);
- border-radius:12px 14px 14px 14px;
- background:linear-gradient(160deg,#fff6 1%,transparent 43%,#15030022),var(--folder-front);
- box-shadow:0 8px 18px #0003,inset 0 1px #fff9,inset 0 -4px #43280027;
+#projetos .project-catalog h2{margin:21px 0 26px}
+.project-catalog .project-outline{
+ color:inherit;
+ -webkit-text-stroke:0;
+ margin-top:.065em;
 }
-.project-folder:nth-child(2){--folder-front:#f4eadc;--folder-back:#beb1a1;--folder-rim:#fff3df}
-.project-folder:nth-child(3){--folder-front:#b5baf6;--folder-back:#777fbd;--folder-rim:#dce3ff}
+
+/* A rear cover, loose paper, and a tilted front cover. */
+.project-folder{
+ --folder-front:#f1c455;
+ --folder-rim:#ffe29b;
+ --folder-back:#a7772d;
+ color:#222135;
+ position:relative;
+ isolation:isolate;
+ display:flex;
+ min-width:0;
+ padding-top:34px;
+}
+.project-folder:nth-child(2){--folder-front:#e9dfcf;--folder-back:#928476;--folder-rim:#fff4e4}
+.project-folder:nth-child(3){--folder-front:#b5b9e9;--folder-back:#707ba9;--folder-rim:#d7defb}
+.project-folder::before,.project-folder::after{
+ content:"";position:absolute;pointer-events:none;
+}
 .project-folder::before{
- top:-18px;left:9%;width:49%;height:18px;
- background:linear-gradient(180deg,var(--folder-front),var(--folder-back));
- border:1px solid var(--folder-rim);border-bottom:0;border-radius:10px 13px 0 0;
- box-shadow:inset 0 1px #fff9;transform:skewX(21deg);
+ z-index:-2;inset:12px 6px 6px;
+ border:1px solid var(--folder-rim);border-bottom-color:var(--folder-back);
+ border-radius:11px 12px 15px 15px;
+ background:linear-gradient(175deg,var(--folder-front),var(--folder-back) 45%);
+ box-shadow:0 10px 20px #0003;
 }
 .project-folder::after{
- content:"";position:absolute;top:0;inset-inline:0;height:10px;border-radius:inherit;
- background:linear-gradient(180deg,#fff5,#422d001e 74%,transparent);
- pointer-events:none;
+ z-index:-2;top:3px;left:16px;width:44%;height:14px;
+ border:1px solid var(--folder-rim);border-bottom:0;border-radius:8px 12px 0 0;
+ background:linear-gradient(var(--folder-front),var(--folder-back) 148%);
+ transform:skewX(17deg);
 }
+.folder-paper{
+ position:absolute;z-index:-1;top:19px;left:12%;width:73%;height:52px;
+ border:1px solid #e6e0d3;border-radius:5px;
+ background:linear-gradient(180deg,#faf5e8,#d5cebf);
+ transform:rotate(-2deg);
+ box-shadow:2px -3px #ede6d5,0 -1px 8px #1f172044;
+}
+.folder-paper::before{
+ content:"";position:absolute;top:7px;left:9px;width:48%;height:1px;
+ background:#b6ab9999;box-shadow:0 4px #b6ab9977;
+}
+.folder-face{
+ position:relative;isolation:isolate;width:100%;min-height:174px;
+ display:grid;grid-template-rows:1fr auto auto;gap:9px;
+ padding:18px 16px 15px;
+}
+.folder-face::before{
+ content:"";position:absolute;inset:0;z-index:-1;
+ transform:perspective(640px) rotateX(-8deg);
+ transform-origin:center bottom;
+ border:1px solid var(--folder-rim);border-radius:12px 13px 15px 15px;
+ background:linear-gradient(157deg,#fff5,transparent 55%,#432e3a20),var(--folder-front);
+ box-shadow:inset 0 4px 0 #fff4,inset 0 -3px 0 #52390024,0 8px 14px #0003;
+}
+
+.library-meta{
+ margin-top:25px;padding-top:17px;border-top:1px solid var(--showcase-line);
+ color:#b4bfd2;
+}
+.library-meta .area-chips{margin:0;gap:7px}
+.library-meta .area-chips li{font-size:12px;background:#778ab00a}
+.library-meta .project-method{margin-top:13px;font-size:13px}
+.library-meta .project-method summary{padding:3px 0;width:fit-content}
+#projetos .library-meta .project-method p{max-width:74ch;font-size:13px;line-height:1.6;margin-top:8px}
+.light .library-meta{color:#464f67}
 .light .showcase-facts dt,.light .showcase-media figcaption{color:#515975}
 @media(max-width:760px){
- #projetos .showcase-card{grid-template-columns:minmax(0,1fr);gap:19px;padding:22px 0 30px}
+ #projetos .showcase-card{grid-template-columns:minmax(0,1fr);gap:22px;padding:24px 0 10px}
  .showcase-media .showcase-cover{aspect-ratio:1.55}
- .folder-grid{row-gap:34px!important}
+ .folder-face{padding-inline:12px}
 }
 @media(max-width:370px){
  .folder-grid{grid-template-columns:1fr}
- .project-folder{min-height:125px}
+ .folder-face{min-height:125px}
 }

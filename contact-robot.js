@@ -13,9 +13,9 @@ observer.observe(host)
 
 function draw(canvas, context) {
  const renderer = new T.WebGLRenderer({canvas, context, alpha:true, antialias:true})
- renderer.setSize(1280,720,false)
+ renderer.setSize(1280,864,false)
  const scene = new T.Scene()
- const camera = new T.OrthographicCamera(-284.444,284.444,160,-160,1,1000)
+ const camera = new T.OrthographicCamera(-284.444,284.444,192,-192,1,1000)
  camera.position.set(200,-160,500)
  scene.add(new T.HemisphereLight(0xe5f7ff,0x909fff,2))
  for(const [x,y,z,color,power] of [[-3,5,4,0xffffff,2],[4,1,-2,0x74dfff,4],[-4,1,-1,0x8cfff6,3],[3,-2,3,0xffedd7,.65]]){
@@ -94,6 +94,7 @@ function draw(canvas, context) {
   }
  }
  const robot=group(scene,200,170,0)
+ robot.scale.setScalar(1.2)
  robot.rotation.y=-.075
  function limb(p,x,y,u,v,w,z){
   const h=Math.hypot(u-x,v-y)
@@ -218,18 +219,18 @@ function draw(canvas, context) {
    glow(scene,x,y,-59,20,20,c)
   }
  }
- for(const [x,y] of [[-19,102],[309,155]]){
+ for(const [x,y] of [[-19,102],[327,155]]){
   const p=tile(x,y)
   line(p,[[-14,9],[-5,-2],[3,4],[14,-9]],5,teal,1)
   for(const [u,v] of [[-14,9],[-5,-2],[3,4],[14,-9]])ball(p,u,v,5,2,2,2,u===14?gold:steel)
  }
- for(const [x,y] of [[65,146],[431,103]]){
+ for(const [x,y] of [[47,146],[431,103]]){
   const p=tile(x,y)
   for(let j=0;j<8;j++)ball(p,j*3.5-13,7-j*2+Math.sin(j*4)*5,5,2,2,2,j%2?gold:steel)
  }
- grid(tile(44,229),0,0,5,29,22,0x425a74)
- bars(tile(298,228),-11,11,5,[steel,teal,gold,steel],7,24)
- const pie=tile(263,39)
+ grid(tile(25,229),0,0,5,29,22,0x425a74)
+ bars(tile(315,228),-11,11,5,[steel,teal,gold,steel],7,24)
+ const pie=tile(273,33)
  for(let j=0;j<3;j++)mesh(pie,new T.CylinderGeometry(12,12,2,36,1,false,j*2.094,2.06),[gold,blue,teal][j],0,0,5).rotation.x=Math.PI/2
  for(let j=0;j<3;j++)box(pie,34,5*j-5,0,17-j*2,1,1,steel)
  const db=group(scene,59,72,-50)
@@ -239,15 +240,21 @@ function draw(canvas, context) {
   disc(db,0,15*j-6,0,23,1.6,steel)
  }
  glow(db,0,0,24,88,86,0x388aff,.36)
- grid(scene,-5,182,-45,42,39,0x09915c)
- for(let i=0;i<4;i++)box(scene,332+i*13,91-i*5,-45,10,15+i*10,6,gold,2)
- glow(scene,354,82,-36,99,85,gold,.28)
- for(const s of [-1,1])line(scene,[[399+s*12,175],[399+s*23,186],[399+s*12,197]],-44,s===1?gold:steel,3)
- line(scene,[[393,202],[405,170]],-44,aqua,2)
+ const sheet=group(scene,-5,182,-45)
+ grid(sheet,0,0,0,42,39,0x09915c)
+ const chart=group(scene,352,82,-45)
+ for(let i=0;i<4;i++)box(chart,-20+i*13,9-i*5,0,10,15+i*10,6,gold,2)
+ glow(chart,2,0,9,99,85,gold,.28)
+ const code=group(scene,399,186,-44)
+ for(const s of [-1,1])line(code,[[s*12,-11],[s*23,0],[s*12,11]],0,s===1?gold:steel,3)
+ line(code,[[-6,16],[6,-16]],0,aqua,2)
  for(let j=0;j<2;j++)bars(scene,98+j*245,51+j*188,-50,[blue,steel,teal,steel],4,19)
- line(scene,[[95,242],[95,264]],1,gold,1.4)
- line(scene,[[87,257],[95,265],[103,257]],1,gold,1.4)
- glow(scene,95,259,4,37,40,gold)
+ line(scene,[[74,259],[74,281]],1,gold,1.4)
+ line(scene,[[66,274],[74,282],[82,274]],1,gold,1.4)
+ glow(scene,74,276,4,37,40,gold)
+ const floating=[...tiles,db,sheet,chart,code].map((object,i)=>({
+  object, origin:object.position.clone(), speed:.84+(i%5)*.092, phase:i*2.4
+ }))
  const reduced=matchMedia('(prefers-reduced-motion: reduce)')
  let frame,last=0,visible=false
  function render(now){
@@ -259,7 +266,12 @@ function draw(canvas, context) {
   const t=reduced.matches?0:now/1000
   head.rotation.y=.17*Math.sin(t*1.4)
   torso.rotation.z=.19+.022*Math.sin(t*1.6)
-  tiles.forEach((tile,i)=>tile.rotation.z=.055*Math.sin(t+i))
+  floating.forEach(({object,origin,speed,phase})=>{
+   const wave=t*speed+phase
+   object.position.x=origin.x+1.6*Math.sin(wave*.7)
+   object.position.y=origin.y+5*Math.sin(wave)
+   object.rotation.z=.028*Math.cos(wave)
+  })
   renderer.render(scene,camera)
  }
  new IntersectionObserver(([e])=>{
@@ -269,6 +281,7 @@ function draw(canvas, context) {
  }).observe(host)
  reduced.addEventListener('change',()=>{cancelAnimationFrame(frame);render(0)})
  canvas.addEventListener('webglcontextlost',()=>{cancelAnimationFrame(frame);canvas.remove()})
- renderer.render(scene,camera)
+ visible=true
+ render(0)
  host.append(canvas)
 }

@@ -607,6 +607,7 @@ body:not(.light) #projetos .library-state>span[lang]{color:color-mix(in srgb,cur
  min-width:0;
  padding-top:34px;
 }
+.project-folder:first-child{--folder-front:color-mix(in srgb,#f1c455 95%,#ffd000)}
 .project-folder:nth-child(2){--folder-front:#e9dfcf;--folder-back:#928476;--folder-rim:#fff4e4}
 .project-folder:nth-child(3){--folder-front:#b5b9e9;--folder-back:#707ba9;--folder-rim:#d7defb}
 .project-folder::before,.project-folder::after{
@@ -681,9 +682,9 @@ body:not(.light) #projetos .library-state>span[lang]{color:color-mix(in srgb,cur
 .showcase-tools li{
  display:flex;align-items:center;gap:7px;min-width:0;
  padding:5px 9px;border-radius:999px;
- border:1px solid color-mix(in srgb,var(--showcase-line),var(--tools-blue) 40%);
- background:color-mix(in srgb,var(--showcase-panel),#102a63 40%);
- color:color-mix(in srgb,var(--project-muted),#80adff 40%);
+ border:1px solid color-mix(in srgb,var(--showcase-line),var(--tools-blue) 28%);
+ background:color-mix(in srgb,var(--showcase-panel),#102a63 28%);
+ color:color-mix(in srgb,var(--project-muted),#80adff 28%);
  font-size:12px;line-height:1.35;
 }
 .showcase-tools img{width:16px;height:16px;flex:none;object-fit:contain}

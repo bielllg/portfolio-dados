@@ -283,7 +283,17 @@ contactForm.addEventListener('submit', async event => {
    body:JSON.stringify({name, phone, website:contactForm.elements.website.value})
   })
   const result = await response.json()
-  if (!response.ok || result.success !== true) {
+  if (response.status === 502 && result.error === 'delivery') {
+   // Only use the second route after an explicit rejection.
+   const recipient = document.getElementById('contact-email').getAttribute('href').slice(7)
+   const backup = await fetch('https://formsubmit.co/ajax/' + recipient, {
+    method:'POST',
+    headers:{Accept:'application/json'},
+    body:new URLSearchParams({Nome:name, WhatsApp:phone, _subject:'Novo contato pelo portfólio', _captcha:'false'})
+   })
+   const backupResult = await backup.json()
+   if (!backup.ok || ![true,'true'].includes(backupResult.success)) throw new Error('Submission rejected')
+  } else if (!response.ok || result.success !== true) {
    deliveryError = result.error
    throw new Error('Submission rejected')
   }

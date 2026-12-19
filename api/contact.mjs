@@ -39,12 +39,11 @@ async function submitContact(request) {
     const upstream = await fetch(deliveryUrl, {
       method: 'POST',
       headers: {
-        'Content-Type': 'application/json',
         Accept: 'application/json',
         Origin: site,
         Referer: site + '/',
       },
-      body: JSON.stringify({
+      body: new URLSearchParams({
         Nome: name,
         WhatsApp: phone,
         _subject: 'Novo contato pelo portfólio',
@@ -60,6 +59,8 @@ async function submitContact(request) {
     const activationRequired = /needs activation/i.test(result?.message ?? '');
     if (activationRequired) return reply({ error: 'activation' }, 503);
     if (upstream.status === 429) return reply({ error: 'rate-limit' }, 429);
+    const rejected = /fail|error|invalid|forbidden|blocked|limit|spam/i.test(result?.message ?? '');
+    console.warn('Contact provider rejection', upstream.status, { json: result !== null, rejected });
     return reply({ error: 'delivery' }, 502);
   } catch {
     return reply({ error: 'unavailable' }, 503);

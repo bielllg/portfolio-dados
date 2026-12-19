@@ -583,6 +583,7 @@ html[lang=en] #projetos [lang=pt-BR],html[lang=pt-BR] #projetos [lang=en]{displa
  font-size:12px;font-weight:700;white-space:nowrap;
 }
 .construction-label::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+body:not(.light) #projetos .library-state>span[lang]{color:color-mix(in srgb,currentColor 60%,white)}
 #projetos .library-state{display:flex;flex-wrap:wrap;align-items:center;gap:9px 13px;margin-top:19px;font-size:14px;line-height:1.65}
 .project-catalog{margin-top:48px}
 #projetos .project-catalog h2{margin:21px 0 26px}

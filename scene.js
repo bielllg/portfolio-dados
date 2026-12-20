@@ -3,12 +3,38 @@ import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.j
 
 const host = document.querySelector('.scene')
 const canvas = document.createElement('canvas')
-function fallback(){
+function showAnimatedImage(){
  const poster=document.querySelector('main .scene img') || new Image(1200,1000)
  poster.alt=''
  poster.onerror=()=>{poster.onerror=null;poster.src='dados-poster.webp'}
  poster.src='dados.webp'
  host.replaceChildren(poster)
+}
+function fallback(){
+ // The video needs transparent VP9 playback. Keep WebP for other engines.
+ const video=document.createElement('video')
+ const supportsAlpha=/\b(?:Chrome|HeadlessChrome|Chromium)\//.test(navigator.userAgent) &&
+  !/iPhone|iPad|iPod/.test(navigator.userAgent) &&
+  video.canPlayType('video/webm; codecs="vp9"')
+ if(!supportsAlpha){showAnimatedImage();return}
+ video.muted=true
+ video.loop=true
+ video.playsInline=true
+ video.poster='dados-poster.webp'
+ video.setAttribute('aria-hidden','true')
+ video.addEventListener('error',showAnimatedImage,{once:true})
+ video.src='dados-loop.webm'
+ host.replaceChildren(video)
+ const playbackObserver=new IntersectionObserver(([entry])=>{
+  if(!entry.isIntersecting){video.pause();return}
+  video.play().catch(error=>{
+   if(error.name==='AbortError')return
+   playbackObserver.disconnect()
+   showAnimatedImage()
+  })
+ })
+ playbackObserver.observe(video)
+ video.addEventListener('error',()=>playbackObserver.disconnect(),{once:true})
 }
 function startScene(){
  try{

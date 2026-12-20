@@ -28,7 +28,7 @@ h3{margin:0;font-size:26px}
 nav button,a{font-size:14px}
 footer button{font-size:16px}
 .scene{position:relative;aspect-ratio:1.2;background:radial-gradient(ellipse,#19257355,transparent 69%)}
-.scene img,.scene canvas{width:100%;height:100%;display:block}
+.scene img,.scene canvas,.scene video{width:100%;height:100%;display:block}
 @media(max-width:950px){
 nav{gap:0}
 nav button,a{font-size:13px;padding:.7em .8em}

@@ -789,3 +789,6 @@ html[lang=en] #contato [lang=pt-BR],html[lang=pt-BR] #contato [lang=en]{display:
 .robot-stage{min-width:0}
 .contact-robot canvas.robot-face{inset:1.62% auto auto 40.625%;width:23.4375%;height:34.722%;pointer-events:none}
 .contact-robot:has(.robot-face) img{visibility:visible}
+.contact-message{grid-column:1/-1}
+.contact-message textarea{box-sizing:border-box;width:100%;min-height:92px;resize:vertical;padding:11px 12px;border:1px solid #77798d;border-radius:8px;background:#fffdf9;color:#13141c;font:16px/1.4 Arial,sans-serif}
+.contact-message textarea::placeholder{color:#656978;opacity:1}

@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gabriel Reis • Portfólio em Dados</title>
-<link rel="stylesheet" href="style.css?v=contact-robot6">
+<link rel="stylesheet" href="style.css?v=contact-message">
 <header>
 
 
@@ -130,18 +130,19 @@
   </div>
   <div class="contact-return">
    <div>
-    <h3><span lang="pt-BR">Deixe seu WhatsApp</span><span lang="en">Leave your WhatsApp number</span></h3>
+    <h3><span lang="pt-BR">Envie seu contato</span><span lang="en">Get in touch</span></h3>
     <p id="contact-help"><span lang="pt-BR">Envie seu nome e WhatsApp para eu poder te chamar.</span><span lang="en">Send your name and WhatsApp number so I can get in touch.</span></p>
    </div>
    <form class="contact-form" method="post" aria-describedby="contact-help contact-privacy">
     <div class="contact-fields">
      <label><span lang="pt-BR">Seu nome</span><span lang="en">Your name</span><input name="name" autocomplete="name" required maxlength="100"></label>
      <label>WhatsApp<input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+55 (00) 00000-0000" required maxlength="28"></label>
+     <label class="contact-message"><span lang="pt-BR">Mensagem (opcional)</span><span lang="en">Message (optional)</span><textarea name="message" rows="3" maxlength="1000" placeholder="Se quiser, conte um pouco sobre o motivo do contato."></textarea></label>
     </div>
     <div hidden><input name="website" tabindex="-1" autocomplete="off" aria-hidden="true"></div>
     <div class="contact-submit">
      <button type="submit"><span lang="pt-BR">Enviar contato</span><span lang="en">Send contact</span><span aria-hidden="true">↗</span></button>
-     <p id="contact-privacy"><span lang="pt-BR">Nome e telefone são enviados via FormSubmit para que eu possa responder.</span><span lang="en">Your name and number are sent via FormSubmit so I can respond.</span></p>
+     <p id="contact-privacy"><span lang="pt-BR">Nome, telefone e mensagem são enviados via FormSubmit para que eu possa responder.</span><span lang="en">Your name, number and message are sent via FormSubmit so I can respond.</span></p>
     </div>
     <p class="contact-feedback" role="status" aria-live="polite"></p>
    </form>
@@ -201,6 +202,7 @@ const translations=[
 document.querySelectorAll('.languages button').forEach(button=>button.onclick=()=>{
  const english=button.lang==='en'
  document.documentElement.lang=english?'en':'pt-BR'
+ document.querySelector('.contact-message textarea').placeholder=english?'If you like, tell me a little about why you’re getting in touch.':'Se quiser, conte um pouco sobre o motivo do contato.'
  for(const item of translations)item.node.innerHTML=english?item.en:item.pt
  document.querySelectorAll('.languages button').forEach(option=>option.setAttribute('aria-pressed',option===button))
  const email=document.querySelector('.actions .primary')
@@ -261,6 +263,7 @@ contactForm.addEventListener('submit', async event => {
  }
  const name = contactForm.elements.name.value.trim()
  const phone = contactPhone.value.trim()
+ const message = contactForm.elements.message.value.trim()
  const digits = phone.replace(/[^0-9]/g, '')
  if (!/^\+?[0-9 ().-]+$/.test(phone) || digits.length < 8 || digits.length > 15) {
   contactPhone.setAttribute('aria-invalid','true')
@@ -281,14 +284,14 @@ contactForm.addEventListener('submit', async event => {
  contactFeedback.textContent = english ? 'Sending…' : 'Enviando…'
  const controller = new AbortController()
  const timer = setTimeout(() => controller.abort(), 15000)
- contactForm.elements.name.readOnly = contactPhone.readOnly = true
+ contactForm.elements.message.readOnly = contactForm.elements.name.readOnly = contactPhone.readOnly = true
  let deliveryError
  try {
   const recipient = document.getElementById('contact-email').getAttribute('href').slice(7)
   const response = await fetch('https://formsubmit.co/ajax/' + recipient, {
    method:'POST',
    headers:{Accept:'application/json'},
-   body:new URLSearchParams({Nome:name, WhatsApp:phone, _subject:'Novo contato pelo portfólio', _captcha:'false'}),
+   body:new URLSearchParams({Nome:name, WhatsApp:phone, ...(message ? {Mensagem:message} : {}), _subject:'Novo contato pelo portfólio', _captcha:'false'}),
    signal:controller.signal
   })
   if (response.status === 429) deliveryError = 'rate-limit'
@@ -310,7 +313,7 @@ contactForm.addEventListener('submit', async event => {
   }
  } finally {
   clearTimeout(timer)
-  contactForm.elements.name.readOnly = contactPhone.readOnly = false
+  contactForm.elements.message.readOnly = contactForm.elements.name.readOnly = contactPhone.readOnly = false
   button.disabled = false
   contactForm.removeAttribute('aria-busy')
  }

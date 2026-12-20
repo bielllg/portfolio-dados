@@ -1,4 +1,4 @@
-@font-face{font-family:Anton;src:url(anton.ttf)}
+@font-face{font-family:Anton;src:url(anton.woff2) format("woff2");font-display:swap}
 *{box-sizing:border-box}
 body{overflow-x:clip;margin:0;background:rgb(11.7 12.7 18.8);color:#faf4eb;font:16px Arial,sans-serif}
 header,nav,footer,button,a{display:flex;align-items:center}
@@ -799,4 +799,35 @@ body > header:has(nav a[href="#contato"][aria-current="page"]) .site-name{color:
 body > header:has(nav a[href="#contato"][aria-current="page"]) nav a[aria-current="page"]::after{background:#946100}
 @media(max-width:710px){
  body:not(.light) > header:has(nav a[href="#contato"][aria-current="page"]) nav{color:#f1eae2}
+}
+
+/* Theme refinements */
+header .site-name{font-size:clamp(14.96px,1.76vw,23.76px);color:#e6e6e6;text-shadow:none}
+body.light header .site-name,body > header:has(nav a[href="#contato"][aria-current="page"]) .site-name{
+ color:#2f3039;background:transparent;padding:0;text-shadow:none;
+}
+.linkedin-cutout{fill:#090a11}
+body.light .linkedin-cutout{fill:var(--theme-light-bg)}
+body.light main .actions button[data-label="Currículo"]{border-color:#686d84;box-shadow:0 0 0 1px #fff9,0 0 13px #fff}
+body.light nav a[aria-current="page"]::after,body > header:has(nav a[href="#contato"][aria-current="page"]) nav a[aria-current="page"]::after{
+ background:#865720;box-shadow:none;
+}
+#projetos .project-featured > h3{width:fit-content;padding-bottom:10px;border-bottom:3px solid var(--project-accent)}
+body.light .trend-lines > path[stroke="url(#flow-wave)"]:not([filter]){stroke-width:3}
+body.light #flow-wave stop:nth-child(2){stop-color:#3a6fe7}
+body.light #flow-wave stop:nth-child(3){stop-color:#138db2}
+body.light .scatter{fill:#187bb6}
+body.light .scatter circle{opacity:calc(var(--dot-opacity, .6) * 1.4)}
+@media(max-width:710px){
+ header .site-name{font-size:clamp(12.1px,3.456vw,14.69px)}
+}
+#stack:not(.motion-visible) :is(.scatter circle,.trend-lines,.trend-sweep){animation-play-state:paused}
+@keyframes text-enter{from{transform:translateY(9px);opacity:.65}to{transform:translateY(0);opacity:1}}
+@keyframes hero-text-enter{from{transform:translateY(8px)}to{transform:translateY(0)}}
+@media(prefers-reduced-motion:no-preference){
+ .text-entered{animation:text-enter .4s ease-out both}
+ main .text-entered{animation-name:hero-text-enter}
+}
+@media(prefers-reduced-motion:reduce){
+ #stack :is(.scatter circle,.trend-lines,.trend-sweep){animation:none}
 }

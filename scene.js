@@ -3,18 +3,31 @@ import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.j
 
 const host = document.querySelector('.scene')
 const canvas = document.createElement('canvas')
-const context = canvas.getContext('webgl2',{alpha:true, antialias:true})
+const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)')
 function fallback(){
- const image=new Image()
- image.alt=''
- image.onerror=()=>{image.onerror=null;image.src='dados.png'}
- image.src='dados.webp'
- host.replaceChildren(image)
+ const poster=document.querySelector('main .scene img') || new Image(1200,1000)
+ poster.alt=''
+ poster.onerror=()=>{poster.onerror=null;poster.src='dados-poster.webp'}
+ if(!reducedMotion.matches)poster.src='dados.webp'
+ else poster.src='dados-poster.webp'
+ host.replaceChildren(poster)
 }
-if(context){try{buildScene()}catch(error){console.error(error);fallback()}}
-else fallback()
+function startScene(){
+ if(reducedMotion.matches)return
+ try{
+  const context=canvas.getContext('webgl2',{alpha:true,antialias:true,failIfMajorPerformanceCaveat:true})
+  if(context){buildScene(context);return}
+ }catch(error){console.warn('Data scene unavailable',error)}
+ fallback()
+}
+const startupObserver=new IntersectionObserver(([entry])=>{
+ if(!entry.isIntersecting)return
+ startupObserver.disconnect()
+ requestAnimationFrame(()=>setTimeout(startScene,180))
+})
+startupObserver.observe(host)
 
-function buildScene(){
+function buildScene(context){
  const renderer=new T.WebGLRenderer({canvas,context,alpha:true,antialias:true})
  const scene=new T.Scene(), camera=new T.OrthographicCamera(-6,6,5,-5,.1,80)
  camera.position.z=20
@@ -37,7 +50,7 @@ function buildScene(){
  strip(0,8,0,11,9,0xccdbff,3)
  strip(0,-6,2,12,3,0x809bff,4)
  const pmrem=new T.PMREMGenerator(renderer)
- scene.environment=pmrem.fromScene(studio,.025).texture
+ scene.environment=pmrem.fromScene(studio,.025,.1,100,{size:64}).texture
  pmrem.dispose()
  scene.environmentIntensity=.52
  const key=new T.DirectionalLight(0xfff2ea,1.65)
@@ -203,14 +216,20 @@ function buildScene(){
  connect([[-1.8,-1.94],[1.54,-1.94]])
  function render(){renderer.render(scene,camera)}
  function resize(){
-  renderer.setPixelRatio(Math.min(devicePixelRatio*1.3,2))
+  renderer.setPixelRatio(Math.min(devicePixelRatio,1.25))
   renderer.setSize(host.clientWidth,host.clientHeight,false)
   render()
  }
  resize()
  host.replaceChildren(canvas)
- new ResizeObserver(resize).observe(host)
- canvas.addEventListener('webglcontextlost',fallback)
+ const observer=new ResizeObserver(resize)
+ observer.observe(host)
+ canvas.addEventListener('webglcontextlost',()=>{
+  visible=false
+  cancelAnimationFrame(frame)
+  observer.disconnect()
+  fallback()
+ },{once:true})
  const chartSpeed=.8, dataSpeed=.6
  const smooth=x=>T.MathUtils.smoothstep(x,0,1)
  const cursor=box(sql,.17,.04,.02,.01,ink,1.94,-1.2,.04)
@@ -273,9 +292,10 @@ function buildScene(){
  let rx=0,ry=0,frame=0,last=null,visible=true,elapsed=0
  function animate(now){
   frame=0
-  if(!visible || !canvas.isConnected)return
-  const still=false
+  if(!visible || document.hidden || !canvas.isConnected)return
+  const still=reducedMotion.matches
   if(!still)frame=requestAnimationFrame(animate)
+  if(!still && last!==null && now-last<32)return
   const dt=last===null?0:(now-last)/1000
   elapsed+=dt
   const follow=1-Math.exp(-dt*4.5)
@@ -303,7 +323,8 @@ function buildScene(){
   visible=entry.isIntersecting
   restart()
  }).observe(host)
- document.addEventListener('visibilitychange',()=>{last=null})
+ document.addEventListener('visibilitychange',restart)
+ reducedMotion.addEventListener('change',restart)
  document.addEventListener('pointermove',e=>{
   if(e.pointerType==='mouse'){
    rx=(e.clientY/innerHeight-.5)*.115

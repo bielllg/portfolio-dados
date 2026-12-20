@@ -168,7 +168,7 @@ header nav button:hover{background:#ffffff14}
 .languages,#theme{border-color:#313448}
 .languages button[aria-pressed=true]{background:#f8f1e8;color:#090b22}
 body.light header{background:#eee8e0;color:#181923}
-body.light nav a[aria-current="page"]{text-decoration-color:#9c6500}
+body.light nav a[aria-current="page"]{text-decoration-color:#ffca26}
 @media(max-width:710px){
  header>strong{font-size:clamp(13px,3.8vw,16px)}
 }
@@ -193,7 +193,7 @@ nav a[aria-current="page"]::after{
  background:#ffca26;
  box-shadow:0 0 8px #ffca2666;
 }
-body.light nav a[aria-current="page"]::after{background:#946100}
+body.light nav a[aria-current="page"]::after{background:#ffca26}
 @media(max-width:710px){
  header{padding-block:8px 0}
  nav a[aria-current="page"]::after{bottom:0}
@@ -238,7 +238,7 @@ html[lang=en] #stack [lang=pt-BR],html[lang=pt-BR] #stack [lang=en]{display:none
  padding:64.8px 0 84px;min-height:calc(100svh - 72px);
  display:flex;flex-direction:column;justify-content:center;
 }
-.light #stack{--edge:#25293842;--surface:#ffffff77;--accent:#946100}
+.light #stack{--edge:#25293842;--surface:#ffffff77;--accent:#ffca26}
 .stack-body{display:grid;grid-template-columns:29% 68%;gap:3%;align-items:center}
 #stack-title{font:400 clamp(48px,4.95vw,70px)/1.272 Anton;text-transform:uppercase;letter-spacing:-.02em;margin:22px 0 14px;max-width:none}
 .stack-intro small{letter-spacing:.18em;font-size:11px}
@@ -796,7 +796,7 @@ body > header{background:rgb(11.7 12.7 18.8 / 80%)}
 body.light > header,body > header:has(nav a[href="#contato"][aria-current="page"]){background:rgb(238 232 224 / 80%)}
 body > header:has(nav a[href="#contato"][aria-current="page"]){color:#181923}
 body > header:has(nav a[href="#contato"][aria-current="page"]) .site-name{color:#181923;background:transparent;text-shadow:none}
-body > header:has(nav a[href="#contato"][aria-current="page"]) nav a[aria-current="page"]::after{background:#946100}
+body > header:has(nav a[href="#contato"][aria-current="page"]) nav a[aria-current="page"]::after{background:#ffca26}
 @media(max-width:710px){
  body:not(.light) > header:has(nav a[href="#contato"][aria-current="page"]) nav{color:#f1eae2}
 }
@@ -810,9 +810,9 @@ body.light header .site-name,body > header:has(nav a[href="#contato"][aria-curre
 body.light .linkedin-cutout{fill:var(--theme-light-bg)}
 body.light main .actions button[data-label="Currículo"]{border-color:#686d84;box-shadow:0 0 0 1px #fff9,0 0 13px #fff}
 body.light nav a[aria-current="page"]::after,body > header:has(nav a[href="#contato"][aria-current="page"]) nav a[aria-current="page"]::after{
- background:#865720;box-shadow:none;
+ background:#ffca26;box-shadow:none;
 }
-#projetos .project-featured > h3{width:fit-content;padding-bottom:10px;border-bottom:3px solid var(--project-accent)}
+#projetos .project-featured > h3{width:fit-content;padding-bottom:10px;border-bottom:3px solid #ffca26}
 body.light .trend-lines > path[stroke="url(#flow-wave)"]:not([filter]){stroke-width:3}
 body.light #flow-wave stop:nth-child(2){stop-color:#3a6fe7}
 body.light #flow-wave stop:nth-child(3){stop-color:#138db2}
@@ -824,10 +824,8 @@ body.light .scatter circle{opacity:calc(var(--dot-opacity, .6) * 1.4)}
 #stack:not(.motion-visible) :is(.scatter circle,.trend-lines,.trend-sweep){animation-play-state:paused}
 @keyframes text-enter{from{transform:translateY(9px);opacity:.65}to{transform:translateY(0);opacity:1}}
 @keyframes hero-text-enter{from{transform:translateY(8px)}to{transform:translateY(0)}}
-@media(prefers-reduced-motion:no-preference){
- .text-entered{animation:text-enter .4s ease-out both}
- main .text-entered{animation-name:hero-text-enter}
-}
+.text-entered{animation:text-enter .48s ease-out both}
+main .text-entered{animation-name:hero-text-enter}
 @media(prefers-reduced-motion:reduce){
- #stack :is(.scatter circle,.trend-lines,.trend-sweep){animation:none}
+ .usage i::before{transition:transform .23s ease-out!important}
 }

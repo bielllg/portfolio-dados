@@ -3,17 +3,14 @@ import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.j
 
 const host = document.querySelector('.scene')
 const canvas = document.createElement('canvas')
-const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)')
 function fallback(){
  const poster=document.querySelector('main .scene img') || new Image(1200,1000)
  poster.alt=''
  poster.onerror=()=>{poster.onerror=null;poster.src='dados-poster.webp'}
- if(!reducedMotion.matches)poster.src='dados.webp'
- else poster.src='dados-poster.webp'
+ poster.src='dados.webp'
  host.replaceChildren(poster)
 }
 function startScene(){
- if(reducedMotion.matches)return
  try{
   const context=canvas.getContext('webgl2',{alpha:true,antialias:true,failIfMajorPerformanceCaveat:true})
   if(context){buildScene(context);return}
@@ -293,7 +290,7 @@ function buildScene(context){
  function animate(now){
   frame=0
   if(!visible || document.hidden || !canvas.isConnected)return
-  const still=reducedMotion.matches
+  const still=false
   if(!still)frame=requestAnimationFrame(animate)
   if(!still && last!==null && now-last<32)return
   const dt=last===null?0:(now-last)/1000
@@ -324,7 +321,6 @@ function buildScene(context){
   restart()
  }).observe(host)
  document.addEventListener('visibilitychange',restart)
- reducedMotion.addEventListener('change',restart)
  document.addEventListener('pointermove',e=>{
   if(e.pointerType==='mouse'){
    rx=(e.clientY/innerHeight-.5)*.115

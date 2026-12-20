@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gabriel Reis • Portfólio em Dados</title>
 <meta name="description" content="Portfólio de Gabriel Reis, analista de dados. Conheça meus projetos de análise, Business Intelligence, mobilidade urbana e futebol.">
-<link rel="stylesheet" href="style.css?v=refinement1">
+<link rel="stylesheet" href="style.css?v=motion-color2">
 <header>
 
 
@@ -333,19 +333,17 @@ const stackMotion=new IntersectionObserver(([entry])=>{
 })
 stackMotion.observe(document.getElementById('stack'))
 
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+{
  const reveal=new IntersectionObserver(entries=>{
   for(const {isIntersecting,target} of entries){
-   if(!isIntersecting)continue
-   target.classList.add('text-entered')
-   reveal.unobserve(target)
+   target.classList.toggle('text-entered',isIntersecting)
   }
  },{threshold:.08})
  const textBlocks=document.querySelectorAll('main :is(h1,h2,p,small,.actions,.social), #stack :is(h2,h3,p,small,.usage li,.workflow article,.learning article), #projetos :is(h2,h3,h4,p,small,figcaption,dt,dd,.showcase-tools,.showcase-actions), #contato :is(h2,h3,p,.contact-channel,.contact-fields label)')
  textBlocks.forEach(element=>reveal.observe(element))
 }
 </script>
-<script defer src="scene.bundle.js?v=refinement1"></script>
+<script defer src="scene.bundle.js?v=motion-color2"></script>
 </html>
 
 

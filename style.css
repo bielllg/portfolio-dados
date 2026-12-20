@@ -792,8 +792,8 @@ html[lang=en] #contato [lang=pt-BR],html[lang=pt-BR] #contato [lang=en]{display:
 .contact-message{grid-column:1/-1}
 .contact-message textarea{box-sizing:border-box;width:100%;min-height:92px;resize:vertical;padding:11px 12px;border:1px solid #77798d;border-radius:8px;background:#fffdf9;color:#13141c;font:16px/1.4 Arial,sans-serif}
 .contact-message textarea::placeholder{color:#656978;opacity:1}
-body > header{background:rgb(11.7 12.7 18.8 / 80%)}
-body.light > header,body > header:has(nav a[href="#contato"][aria-current="page"]){background:rgb(238 232 224 / 80%)}
+body > header{background:rgb(11.7 12.7 18.8 / 100%)}
+body.light > header,body > header:has(nav a[href="#contato"][aria-current="page"]){background:rgb(238 232 224 / 100%)}
 body > header:has(nav a[href="#contato"][aria-current="page"]){color:#181923}
 body > header:has(nav a[href="#contato"][aria-current="page"]) .site-name{color:#181923;background:transparent;text-shadow:none}
 body > header:has(nav a[href="#contato"][aria-current="page"]) nav a[aria-current="page"]::after{background:#946100}

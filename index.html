@@ -5,7 +5,7 @@
 <title>Gabriel Reis • Portfólio em Dados</title>
 <meta name="description" content="Portfólio de Gabriel Reis, analista de dados. Conheça meus projetos de análise, Business Intelligence, mobilidade urbana e futebol.">
 <link rel="preload" href="anton.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=smooth-nav">
+<link rel="stylesheet" href="style.css?v=wheel-scroll">
 <header>
 
 
@@ -181,6 +181,49 @@ document.querySelectorAll('nav > button, footer button').forEach(button=>button.
  modal.querySelector('p').textContent=['Currículo','Resume'].includes(label)?'O PDF ainda não foi adicionado.':label==='Enviar e-mail'?'O endereço de e-mail ainda não foi adicionado.':['GitHub','LinkedIn'].includes(label)?'O link do perfil ainda não foi adicionado.':label==='Sobre'?document.querySelector('section p').textContent:'Esta seção está em construção.'
  modal.showModal()
 })
+
+// Smooth discrete wheel steps while leaving touch and trackpad gestures native.
+const smoothWheel=matchMedia('(any-pointer: fine) and (prefers-reduced-motion: no-preference)')
+let wheelGoal=0, wheelFrame=0, wheelTime=0
+function stopWheel(){
+ cancelAnimationFrame(wheelFrame)
+ wheelFrame=0
+ wheelTime=0
+}
+function scrollWheel(now){
+ const current=window.scrollY
+ const remaining=wheelGoal-current
+ if(Math.abs(remaining)<=4){
+  window.scrollTo({top:wheelGoal,behavior:'instant'})
+  stopWheel()
+  return
+ }
+ const elapsed=wheelTime?Math.min(32,now-wheelTime):16
+ wheelTime=now
+ window.scrollTo({top:current+remaining*(1-Math.exp(-elapsed/55)),behavior:'instant'})
+ wheelFrame=requestAnimationFrame(scrollWheel)
+}
+window.addEventListener('wheel',event=>{
+ const {deltaY,deltaX,deltaMode,target}=event
+ const discrete=deltaMode!==0 || Math.abs(deltaY)>=50 && Number.isInteger(deltaY)
+ if(!smoothWheel.matches || !event.cancelable || !discrete || !deltaY ||
+    deltaX || event.ctrlKey || event.shiftKey ||
+    target.closest('dialog,textarea,input,select,[contenteditable]')){
+  stopWheel()
+  return
+ }
+ if(event.composedPath().some(node=>node instanceof HTMLElement &&
+    node!==document.body && node!==document.documentElement &&
+    node.scrollHeight>node.clientHeight && /auto|scroll/.test(getComputedStyle(node).overflowY)))return
+ event.preventDefault()
+ const unit=deltaMode===1?16:deltaMode===2?innerHeight:1
+ const limit=document.scrollingElement.scrollHeight-innerHeight
+ const start=wheelFrame?wheelGoal:window.scrollY
+ wheelGoal=Math.max(0,Math.min(limit,start+deltaY*unit))
+ if(!wheelFrame)wheelFrame=requestAnimationFrame(scrollWheel)
+},{passive:false})
+for(const type of ['pointerdown','keydown','hashchange','resize'])window.addEventListener(type,stopWheel)
+smoothWheel.addEventListener('change',stopWheel)
 
 const sectionLinks = nav.querySelectorAll('a')
 const trackedSections = Array.from(sectionLinks, link =>

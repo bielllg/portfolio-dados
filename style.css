@@ -857,3 +857,7 @@ html[lang=en] .folder-dialog [lang=pt-BR],html[lang=pt-BR] .folder-dialog [lang=
 @media(prefers-reduced-motion:no-preference){
  .folder-dialog[open] .folder-back-arrow{animation:folder-back-nudge .9s .25s ease-in-out 2}
 }
+
+@media(prefers-reduced-motion:no-preference){
+ html{scroll-behavior:smooth}
+}

@@ -822,10 +822,8 @@ body.light .scatter circle{opacity:calc(var(--dot-opacity, .6) * 1.4)}
  header .site-name{font-size:clamp(12.1px,3.456vw,14.69px)}
 }
 #stack:not(.motion-visible) :is(.scatter circle,.trend-lines,.trend-sweep){animation-play-state:paused}
-@keyframes text-enter{from{transform:translateY(9px);opacity:.65}to{transform:translateY(0);opacity:1}}
-@keyframes hero-text-enter{from{transform:translateY(8px)}to{transform:translateY(0)}}
-.text-entered{animation:text-enter .48s ease-out both}
-main .text-entered{animation-name:hero-text-enter}
+@keyframes text-enter{from{transform:translateY(5px)}to{transform:translateY(0)}}
+.text-entered{animation:text-enter .32s cubic-bezier(.22,.65,.3,1)}
 @media(prefers-reduced-motion:reduce){
  .usage i::before{transition:transform .23s ease-out!important}
 }

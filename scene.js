@@ -7,7 +7,7 @@ function showAnimatedImage(){
  const poster=document.querySelector('main .scene img') || new Image(1200,1000)
  poster.alt=''
  poster.onerror=()=>{poster.onerror=null;poster.src='dados-poster.webp'}
- poster.src='dados.webp'
+ poster.src='dados.webp?v=smooth2'
  host.replaceChildren(poster)
 }
 function fallback(){
@@ -23,7 +23,7 @@ function fallback(){
  video.poster='dados-poster.webp'
  video.setAttribute('aria-hidden','true')
  video.addEventListener('error',showAnimatedImage,{once:true})
- video.src='dados-loop.webm'
+ video.src='dados-loop.webm?v=smooth2'
  host.replaceChildren(video)
  const playbackObserver=new IntersectionObserver(([entry])=>{
   if(!entry.isIntersecting){video.pause();return}
@@ -73,7 +73,7 @@ function buildScene(context){
  strip(0,8,0,11,9,0xccdbff,3)
  strip(0,-6,2,12,3,0x809bff,4)
  const pmrem=new T.PMREMGenerator(renderer)
- scene.environment=pmrem.fromScene(studio,.025,.1,100,{size:64}).texture
+ scene.environment=pmrem.fromScene(studio,.025,.1,100,{size:128}).texture
  pmrem.dispose()
  scene.environmentIntensity=.52
  const key=new T.DirectionalLight(0xfff2ea,1.65)
@@ -239,7 +239,7 @@ function buildScene(context){
  connect([[-1.8,-1.94],[1.54,-1.94]])
  function render(){renderer.render(scene,camera)}
  function resize(){
-  renderer.setPixelRatio(Math.min(devicePixelRatio,1.25))
+  renderer.setPixelRatio(Math.min(devicePixelRatio*1.15,1.75))
   renderer.setSize(host.clientWidth,host.clientHeight,false)
   render()
  }
@@ -318,7 +318,7 @@ function buildScene(context){
   if(!visible || document.hidden || !canvas.isConnected)return
   const still=false
   if(!still)frame=requestAnimationFrame(animate)
-  if(!still && last!==null && now-last<32)return
+  if(!still && last!==null && now-last<15)return
   const dt=last===null?0:(now-last)/1000
   elapsed+=dt
   const follow=1-Math.exp(-dt*4.5)

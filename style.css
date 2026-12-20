@@ -411,7 +411,7 @@ html[lang=en] #stack [lang=pt-BR],html[lang=pt-BR] #stack [lang=en]{display:none
  transform-origin:left center;
 }
 .usage-count{font-variant-numeric:tabular-nums}
-.scatter circle{animation:stack-points-rise 4.4s var(--travel-delay,0s) ease-in-out infinite}
+.scatter > g{animation:stack-points-rise 4.4s var(--travel-delay,0s) ease-in-out infinite}
  .trend-lines{transform-origin:center;animation:stack-wave-drift 6.36s ease-in-out infinite}
 @keyframes stack-points-rise{
  0%,100%{transform:translateY(0)}
@@ -821,7 +821,7 @@ body.light .scatter circle{opacity:calc(var(--dot-opacity, .6) * 1.4)}
 @media(max-width:710px){
  header .site-name{font-size:clamp(12.1px,3.456vw,14.69px)}
 }
-#stack:not(.motion-visible) :is(.scatter circle,.trend-lines,.trend-sweep){animation-play-state:paused}
+#stack:not(.motion-visible) :is(.scatter > g,.trend-lines,.trend-sweep){animation-play-state:paused}
 @keyframes text-enter{from{transform:translateX(var(--title-entry-offset,-14px));opacity:.78}to{transform:translateX(0);opacity:1}}
 .text-entered{animation:text-enter .6s cubic-bezier(.22,.61,.36,1)}
 #stack-title,#contact-title,.showcase-copy h4{--title-entry-offset:14px}
@@ -861,3 +861,10 @@ html[lang=en] .folder-dialog [lang=pt-BR],html[lang=pt-BR] .folder-dialog [lang=
 @media(prefers-reduced-motion:no-preference){
  html{scroll-behavior:smooth}
 }
+
+@media (pointer:coarse), (max-width:850px){
+ .workflow li{backdrop-filter:none}
+ .trend-sweep path[filter]{filter:none;stroke-width:5;opacity:.4}
+ .workflow .trend,.workflow .scatter{contain:layout style}
+}
+.light .workflow img[src$="/sql.svg"]{filter:brightness(0) saturate(100%) invert(27%) sepia(76%) saturate(1200%) hue-rotate(175deg)}

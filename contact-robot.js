@@ -2,11 +2,8 @@ import * as T from 'three'
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js'
 
 const host = document.querySelector('.contact-robot')
-const reduced=matchMedia('(prefers-reduced-motion: reduce)')
-const toggle=document.querySelector('.robot-motion')
 const image=host.querySelector('img')
 const still=image.src
-let playing=!reduced.matches
 let visible=false, frame=0, last=0, elapsed=0, paint
 const gaze=new T.Vector2(), target=new T.Vector2()
 
@@ -14,7 +11,7 @@ function center(){
  target.set(0,0)
 }
 window.addEventListener('pointermove',event=>{
- if(!visible || !playing || event.pointerType==='touch')return
+ if(!visible || event.pointerType==='touch')return
  const rect=host.getBoundingClientRect()
  const x=event.clientX-rect.left-rect.width*.523
  const y=event.clientY-rect.top-rect.height*.198
@@ -24,7 +21,7 @@ document.documentElement.addEventListener('pointerleave',center)
 window.addEventListener('blur',center)
 
 function tick(now){
- if(!visible || !playing)return
+ if(!visible)return
  frame=requestAnimationFrame(tick)
  if(last && now-last<30)return
  const dt=last?Math.min(.1,(now-last)/1000):0
@@ -37,18 +34,8 @@ function tick(now){
 function sync(){
  cancelAnimationFrame(frame)
  last=0
- toggle.hidden=!reduced.matches
- toggle.setAttribute('aria-pressed',String(playing))
- if(!paint)return
- if(!playing){
-  center()
-  gaze.set(0,0)
-  paint(0,1)
- }
- if(visible && playing)frame=requestAnimationFrame(tick)
+ if(visible && paint)frame=requestAnimationFrame(tick)
 }
-toggle.addEventListener('click',()=>{playing=!playing;sync()})
-reduced.addEventListener('change',()=>{playing=!reduced.matches;sync()})
 
 // Composite the separately rendered head over the moving body on devices without WebGL.
 function useLayers(){
@@ -60,7 +47,7 @@ function useLayers(){
  const body=new Image()
  let ready=false
  function update(t,openness){
-  if(!playing || !ready){
+  if(!ready){
    if(image.src!==still)image.src=still
    face.remove()
    return
@@ -92,7 +79,7 @@ function useLayers(){
  Promise.all([head.decode(),body.decode()]).then(()=>{ready=true}).catch(()=>{
   const motion=new URL('contact-motion.webp',document.baseURI).href
   paint=()=>{
-   const src=playing?motion:still
+   const src=motion
    if(image.src!==src)image.src=src
   }
   sync()

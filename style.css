@@ -1,4 +1,4 @@
-@font-face{font-family:Anton;src:url(anton.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Anton;src:url(anton.woff2) format("woff2");font-display:block}
 *{box-sizing:border-box}
 body{overflow-x:clip;margin:0;background:rgb(11.7 12.7 18.8);color:#faf4eb;font:16px Arial,sans-serif}
 header,nav,footer,button,a{display:flex;align-items:center}
@@ -827,4 +827,33 @@ body.light .scatter circle{opacity:calc(var(--dot-opacity, .6) * 1.4)}
 #stack-title,#contact-title,.showcase-copy h4{--title-entry-offset:14px}
 @media(prefers-reduced-motion:reduce){
  .usage i::before{transition:transform .23s ease-out!important}
+}
+
+/* Library category screens */
+.folder-open{position:absolute;inset:0;z-index:1;width:100%;border-radius:14px;padding:0}
+.folder-open:focus-visible{outline:3px solid currentColor;outline-offset:5px}
+@media(hover:hover){
+ .project-folder{transition:transform .24s ease}
+ .project-folder:hover{transform:translateY(-4px)}
+}
+body:has(.folder-dialog[open]){overflow:hidden}
+.folder-dialog{
+ width:min(620px,calc(100% - 32px));max-width:none;padding:clamp(24px,6vw,62px);
+ background:#141925;color:#faf4eb;border:1px solid #ffffff30;border-radius:18px;
+}
+body.light .folder-dialog{background:#f7f2ec;color:#181923;border-color:#18192336}
+.folder-dialog h2{max-width:100%;font:400 clamp(40px,8vw,74px)/1.04 Anton,Arial,sans-serif;text-transform:uppercase}
+.folder-dialog p{color:inherit;margin:0}
+.folder-dialog .folder-dialog-category{margin:36px 0 11px;font-size:14px;font-weight:700}
+.folder-dialog .folder-dialog-note{margin-top:18px;max-width:38ch;font-size:16px}
+.folder-dialog .folder-back{
+ display:inline-flex;gap:10px;height:auto;padding:8px 1px;border:0;border-radius:4px;
+ font-size:14px;color:inherit;background:transparent;transform:none;
+}
+.folder-back-arrow{display:inline-block;font-size:23px;line-height:1;color:#ffca26}
+body.light .folder-back-arrow{color:#805000}
+html[lang=en] .folder-dialog [lang=pt-BR],html[lang=pt-BR] .folder-dialog [lang=en]{display:none}
+@keyframes folder-back-nudge{50%{transform:translateX(-5px)}}
+@media(prefers-reduced-motion:no-preference){
+ .folder-dialog[open] .folder-back-arrow{animation:folder-back-nudge .9s .25s ease-in-out 2}
 }

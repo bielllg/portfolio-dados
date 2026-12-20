@@ -823,7 +823,7 @@ body.light .scatter circle{opacity:calc(var(--dot-opacity, .6) * 1.4)}
 }
 #stack:not(.motion-visible) :is(.scatter circle,.trend-lines,.trend-sweep){animation-play-state:paused}
 @keyframes text-enter{from{transform:translateX(var(--title-entry-offset,-14px));opacity:.78}to{transform:translateX(0);opacity:1}}
-.text-entered{animation:text-enter .42s cubic-bezier(.22,.65,.3,1)}
+.text-entered{animation:text-enter .6s cubic-bezier(.22,.61,.36,1)}
 #stack-title,#contact-title,.showcase-copy h4{--title-entry-offset:14px}
 @media(prefers-reduced-motion:reduce){
  .usage i::before{transition:transform .23s ease-out!important}

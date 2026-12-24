@@ -149,7 +149,7 @@
     <div hidden><input name="website" tabindex="-1" autocomplete="off" aria-hidden="true"></div>
     <div class="contact-submit">
      <button type="submit"><span lang="pt-BR">Enviar contato</span><span lang="en">Send contact</span><span aria-hidden="true">↗</span></button>
-     <p id="contact-privacy"><span lang="pt-BR">Nome, telefone e mensagem são enviados via FormSubmit para que eu possa responder.</span><span lang="en">Your name, number and message are sent via FormSubmit so I can respond.</span></p>
+     <p id="contact-privacy"><span lang="pt-BR">Nome, telefone e mensagem são enviados por e-mail (Web3Forms) e avisados no meu WhatsApp (CallMeBot) para que eu possa responder.</span><span lang="en">Your name, number and message are sent by email (Web3Forms) and forwarded to my WhatsApp (CallMeBot) so I can respond.</span></p>
     </div>
     <p class="contact-feedback" role="status" aria-live="polite"></p>
    </form>
@@ -389,18 +389,20 @@ contactForm.addEventListener('submit', async event => {
  contactForm.elements.message.readOnly = contactForm.elements.name.readOnly = contactPhone.readOnly = true
  let deliveryError
  try {
-  const recipient = document.getElementById('contact-email').dataset.recipient
-  const response = await fetch('https://formsubmit.co/ajax/' + recipient, {
+  // A access key do Web3Forms é pública por definição: só permite enviar para o e-mail do dono.
+  const response = await fetch('https://api.web3forms.com/submit', {
    method:'POST',
-   headers:{Accept:'application/json'},
-   body:new URLSearchParams({Nome:name, WhatsApp:phone, ...(message ? {Mensagem:message} : {}), _subject:'Novo contato pelo portfólio', _captcha:'false'}),
+   headers:{Accept:'application/json', 'Content-Type':'application/json'},
+   body:JSON.stringify({access_key:'aef6ab6b-f34e-4421-a8b1-647a55518d63', subject:'Novo contato pelo portfólio', from_name:'Portfólio', Nome:name, WhatsApp:phone, ...(message ? {Mensagem:message} : {})}),
    signal:controller.signal
   })
   if (response.status === 429) deliveryError = 'rate-limit'
   const result = await response.json()
-  if (!response.ok || ![true,'true'].includes(result?.success)) {
+  if (!response.ok || result?.success !== true) {
    throw new Error('Submission rejected')
   }
+  // Aviso no WhatsApp: se falhar, o e-mail já foi entregue.
+  fetch('/api/whatsapp', {method:'POST', keepalive:true, headers:{'Content-Type':'application/json'}, body:JSON.stringify({name, whatsapp:phone, message})}).catch(()=>{})
   contactForm.reset()
   contactFeedback.dataset.status = 'success'
   contactFeedback.textContent = english ? 'Contact sent! Thanks. I’ll get in touch on WhatsApp.' : 'Contato enviado! Obrigado. Vou te chamar pelo WhatsApp.'

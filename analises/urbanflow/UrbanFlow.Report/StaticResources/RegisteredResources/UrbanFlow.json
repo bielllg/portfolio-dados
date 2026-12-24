@@ -1,0 +1,86 @@
+{
+  "name": "UrbanFlow",
+  "dataColors": [
+    "#4f7cff",
+    "#c98a00",
+    "#2fa58a",
+    "#b86ad9",
+    "#d9596b",
+    "#5aa9d6"
+  ],
+  "background": "#15171f",
+  "foreground": "#f5f0e6",
+  "tableAccent": "#4f7cff",
+  "foregroundNeutralSecondary": "#a9adbd",
+  "backgroundLight": "#1d2030",
+  "backgroundNeutral": "#2a2d3a",
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#15171f"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#2a2d3a"
+              }
+            },
+            "radius": 8
+          }
+        ],
+        "title": [
+          {
+            "fontColor": {
+              "solid": {
+                "color": "#f5f0e6"
+              }
+            }
+          }
+        ],
+        "categoryAxis": [
+          {
+            "labelColor": {
+              "solid": {
+                "color": "#a9adbd"
+              }
+            }
+          }
+        ],
+        "valueAxis": [
+          {
+            "labelColor": {
+              "solid": {
+                "color": "#a9adbd"
+              }
+            },
+            "gridlineColor": {
+              "solid": {
+                "color": "#2a2d3a"
+              }
+            }
+          }
+        ],
+        "labels": [
+          {
+            "color": {
+              "solid": {
+                "color": "#f5f0e6"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

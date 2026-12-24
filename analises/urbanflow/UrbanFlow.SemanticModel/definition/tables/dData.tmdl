@@ -1,0 +1,56 @@
+table dData
+	dataCategory: Time
+	lineageTag: 56da808f-413e-5ead-85bf-a08dd26ae075
+
+	column Data
+		dataType: dateTime
+		isKey
+		formatString: dd/mm/yyyy
+		lineageTag: 10875ea9-ea26-53db-bbde-d79936e85ded
+		summarizeBy: none
+		sourceColumn: Data
+
+	column Ano
+		dataType: int64
+		formatString: 0
+		lineageTag: de58a81a-92ff-57b1-811e-8361914cc1f8
+		summarizeBy: none
+		sourceColumn: Ano
+
+	column AnoMes
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 54b77da4-6451-58ab-9852-e5e83c955898
+		summarizeBy: none
+		sourceColumn: AnoMes
+
+	column DiaSemanaNum
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 5f6f5bd0-ef0c-50b0-8327-fc8b9d033c0f
+		summarizeBy: none
+		sourceColumn: DiaSemanaNum
+
+	column DiaSemana
+		dataType: string
+		lineageTag: 8a9ec9aa-b86d-525f-8d00-3dd90419be2f
+		summarizeBy: none
+		sourceColumn: DiaSemana
+		sortByColumn: DiaSemanaNum
+
+	partition dData = m
+		mode: import
+		source =
+				let
+				    Fim = List.Max(Boletins[date]),
+				    Inicio = #date(2011, 1, 1),
+				    Datas = List.Dates(Inicio, Duration.Days(Fim - Inicio) + 1, #duration(1, 0, 0, 0)),
+				    Base = Table.FromList(Datas, Splitter.SplitByNothing(), type table [Data = date]),
+				    Ano = Table.AddColumn(Base, "Ano", each Date.Year([Data]), Int64.Type),
+				    AnoMes = Table.AddColumn(Ano, "AnoMes", each Date.Year([Data]) * 100 + Date.Month([Data]), Int64.Type),
+				    Numero = Table.AddColumn(AnoMes, "DiaSemanaNum", each Date.DayOfWeek([Data], Day.Monday) + 1, Int64.Type),
+				    Nome = Table.AddColumn(Numero, "DiaSemana", each {"Seg", "Ter", "Qua", "Qui", "Sex", "Sáb", "Dom"}{[DiaSemanaNum] - 1}, type text)
+				in
+				    Nome

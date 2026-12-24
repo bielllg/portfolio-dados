@@ -1,0 +1,163 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "d54f6599fa6dbb0a4f17",
+  "position": {
+    "x": 24,
+    "y": 420,
+    "z": 400,
+    "width": 1232,
+    "height": 256,
+    "tabOrder": 400
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fSinistros"
+                    }
+                  },
+                  "Property": "Tipo"
+                }
+              },
+              "queryRef": "fSinistros.Tipo",
+              "nativeQueryRef": "Tipo"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fSinistros"
+                    }
+                  },
+                  "Property": "Sinistros"
+                }
+              },
+              "queryRef": "fSinistros.Sinistros",
+              "nativeQueryRef": "Sinistros"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fSinistros"
+                    }
+                  },
+                  "Property": "% dos sinistros"
+                }
+              },
+              "queryRef": "fSinistros.% dos sinistros",
+              "nativeQueryRef": "% dos sinistros"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fSinistros"
+                    }
+                  },
+                  "Property": "% dos fatais"
+                }
+              },
+              "queryRef": "fSinistros.% dos fatais",
+              "nativeQueryRef": "% dos fatais"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fSinistros"
+                    }
+                  },
+                  "Property": "Fatais por mil"
+                }
+              },
+              "queryRef": "fSinistros.Fatais por mil",
+              "nativeQueryRef": "Fatais por mil"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "fSinistros"
+                  }
+                },
+                "Property": "% dos fatais"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Tipo de sinistro: volume contra gravidade'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#f5f0e6'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Tabela por tipo de sinistro'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

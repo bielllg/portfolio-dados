@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "UrbanFlow"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "cb6e2f65-8aa2-588a-bd3d-14e376b72c36"
+  }
+}

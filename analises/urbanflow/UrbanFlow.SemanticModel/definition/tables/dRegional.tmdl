@@ -1,0 +1,31 @@
+table dRegional
+	lineageTag: 607dd91b-a113-5666-8d54-368369298f7d
+
+	column Regional
+		dataType: string
+		isKey
+		lineageTag: dba2b217-9ab3-5c3d-9a49-9fed566079fd
+		summarizeBy: none
+		sourceColumn: Regional
+
+	column Populacao
+		dataType: int64
+		formatString: #,0
+		lineageTag: 6536921f-bec4-5e08-9e14-d86bae407cde
+		summarizeBy: sum
+		sourceColumn: Populacao
+
+	partition dRegional = m
+		mode: import
+		source =
+				let
+				    Fonte = Json.Document(Web.Contents("https://raw.githubusercontent.com/bielllg/urbanflow/a420a20796a03246b5a3845496ea557a3f53ae14/data/neighborhoods.json"), 65001),
+				    Propriedades = List.Transform(Fonte[features], each _[properties]),
+				    Bairros = Table.FromRecords(List.Transform(Propriedades, each [
+				        Regional = if [region] = "Hipercentro" then "Centro-Sul" else [region],
+				        Populacao = [population]])),
+				    Agrupado = Table.Group(Bairros, {"Regional"}, {{"Populacao", each List.Sum([Populacao]), Int64.Type}}),
+				    SemRegional = Table.InsertRows(Agrupado, Table.RowCount(Agrupado), {[Regional = "Regional não informada", Populacao = null]}),
+				    Tipos = Table.TransformColumnTypes(SemRegional, {{"Regional", type text}, {"Populacao", Int64.Type}})
+				in
+				    Tipos

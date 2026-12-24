@@ -868,3 +868,26 @@ html[lang=en] .folder-dialog [lang=pt-BR],html[lang=pt-BR] .folder-dialog [lang=
  .workflow .trend,.workflow .scatter{contain:layout style}
 }
 .light .workflow img[src$="/sql.svg"]{filter:brightness(0) saturate(100%) invert(27%) sepia(76%) saturate(1200%) hue-rotate(175deg)}
+
+
+/* Analysis summary on a featured project */
+.showcase-column{min-width:0;display:grid;gap:26px}
+.case-study{border-top:1px solid var(--showcase-line);border-bottom:1px solid var(--showcase-line);padding:14px 0}
+#projetos .case-study p{max-width:none;margin:0}
+#projetos .case-study .case-question{font-size:17px;font-weight:700;line-height:1.4;color:var(--showcase-ink)}
+.case-findings{margin:12px 0;padding-left:20px;display:grid;gap:8px;font-size:14px;line-height:1.45}
+.case-findings li::marker{color:#c98a00;font-weight:700}
+#projetos .case-study .case-action{font-size:14px;line-height:1.5;color:var(--showcase-ink)}
+#projetos .case-study .case-source{font-size:12px;line-height:1.45;margin-top:8px;color:var(--project-muted)}
+.case-chart{margin:0}
+.case-chart figcaption{font-size:13px;margin-bottom:8px;color:var(--project-muted)}
+.case-chart svg{display:block;width:100%;height:auto;overflow:visible}
+.case-chart rect{fill:#c98a00}
+.case-chart text{font:11px Arial,sans-serif;fill:var(--project-muted);text-anchor:middle}
+.case-chart .case-value{fill:var(--showcase-ink);font-weight:700}
+.light .case-chart figcaption,.light .case-chart text,.light #projetos .case-study .case-source{color:#515975}
+.light .case-chart text:not(.case-value){fill:#515975}
+@media(max-width:760px){
+ .showcase-column{display:contents}
+ .case-chart{order:1}
+}

@@ -1,0 +1,10 @@
+/// Boletins de sinistros com vítima (BHTRANS), no snapshot do repositório UrbanFlow.
+expression Boletins =
+		let
+		    Fonte = Json.Document(Web.Contents("https://raw.githubusercontent.com/bielllg/urbanflow/a420a20796a03246b5a3845496ea557a3f53ae14/data/accidents.json"), 65001),
+		    Lista = Table.FromList(Fonte, Splitter.SplitByNothing(), {"r"}),
+		    Campos = Table.ExpandRecordColumn(Lista, "r", {"id", "date", "hour", "type", "region", "fatal"}),
+		    Tipos = Table.TransformColumnTypes(Campos, {{"id", type text}, {"date", type date}, {"hour", Int64.Type}, {"type", type text}, {"region", type text}, {"fatal", type logical}}, "en-US")
+		in
+		    Tipos
+	lineageTag: b62677aa-31d0-552a-883c-9dd8ae0c5fd1

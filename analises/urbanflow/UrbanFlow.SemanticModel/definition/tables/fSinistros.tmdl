@@ -1,0 +1,132 @@
+table fSinistros
+	lineageTag: aea2cca8-534d-5710-af18-1b5e39a8e68b
+
+	/// Boletins de sinistro com vítima.
+	measure Sinistros = COUNTROWS ( fSinistros )
+		formatString: #,0
+		lineageTag: d8dff282-2cfa-5d0e-8be8-a89b5ed8e959
+
+	/// Boletins marcados como fatais. Conta boletins, não mortes.
+	measure 'Sinistros fatais' = CALCULATE ( [Sinistros], KEEPFILTERS ( fSinistros[Fatal] = TRUE () ) )
+		formatString: #,0
+		lineageTag: 88fbae45-ba8b-5391-8a2d-0cfcfd55f262
+
+	/// Boletins fatais a cada mil boletins.
+	measure 'Fatais por mil' = DIVIDE ( [Sinistros fatais], [Sinistros] ) * 1000
+		formatString: #,0.0
+		lineageTag: 3c86c4bc-6622-5bdd-9780-31e9ff5894d7
+
+	/// Participação no total selecionado.
+	measure '% dos sinistros' = DIVIDE ( [Sinistros], CALCULATE ( [Sinistros], ALLSELECTED () ) )
+		formatString: 0.0%
+		lineageTag: 013fd491-66de-5d84-b467-c775d2ba23a6
+
+	/// Participação nos fatais selecionados.
+	measure '% dos fatais' = DIVIDE ( [Sinistros fatais], CALCULATE ( [Sinistros fatais], ALLSELECTED () ) )
+		formatString: 0.0%
+		lineageTag: 13cd6d9f-1eda-5356-8f18-3768c44ec89d
+
+	/// Último ano do contexto contra o mesmo intervalo do ano anterior.
+	measure 'Variação de sinistros' =
+			VAR UltimaData = MAX ( dData[Data] )
+			VAR Inicio = DATE ( YEAR ( UltimaData ), 1, 1 )
+			VAR Atual =
+			    CALCULATE ( [Sinistros], DATESBETWEEN ( dData[Data], Inicio, UltimaData ) )
+			VAR Anterior =
+			    CALCULATE ( [Sinistros], DATESBETWEEN ( dData[Data], EDATE ( Inicio, -12 ), EDATE ( UltimaData, -12 ) ) )
+			RETURN
+			    DIVIDE ( Atual - Anterior, Anterior )
+		formatString: +0.0%;-0.0%;0.0%
+		lineageTag: 7fba591a-62e6-5e24-a4b4-0748216f6cd1
+
+	/// Último ano do contexto contra o mesmo intervalo do ano anterior.
+	measure 'Variação de fatais' =
+			VAR UltimaData = MAX ( dData[Data] )
+			VAR Inicio = DATE ( YEAR ( UltimaData ), 1, 1 )
+			VAR Atual =
+			    CALCULATE ( [Sinistros fatais], DATESBETWEEN ( dData[Data], Inicio, UltimaData ) )
+			VAR Anterior =
+			    CALCULATE ( [Sinistros fatais], DATESBETWEEN ( dData[Data], EDATE ( Inicio, -12 ), EDATE ( UltimaData, -12 ) ) )
+			RETURN
+			    DIVIDE ( Atual - Anterior, Anterior )
+		formatString: +0.0%;-0.0%;0.0%
+		lineageTag: 5b200361-ae02-5cce-ba9b-12d62934f576
+
+	/// Média anual por 10 mil residentes (Censo 2022).
+	measure 'Sinistros por 10 mil hab. ao ano' =
+			VAR Populacao = SUM ( dRegional[Populacao] )
+			VAR Meses = DISTINCTCOUNT ( dData[AnoMes] )
+			VAR ComPopulacao =
+			    CALCULATE ( [Sinistros], KEEPFILTERS ( FILTER ( dRegional, NOT ISBLANK ( dRegional[Populacao] ) ) ) )
+			RETURN
+			    DIVIDE ( DIVIDE ( ComPopulacao, Meses ) * 12, Populacao ) * 10000
+		formatString: #,0
+		lineageTag: d0db9696-b698-56e1-8dfd-9ddeaffe98f7
+
+	column Boletim
+		dataType: string
+		isHidden
+		lineageTag: a5421a5b-84ee-570e-8d94-417015641ee2
+		summarizeBy: none
+		sourceColumn: Boletim
+
+	column Data
+		dataType: dateTime
+		isHidden
+		formatString: dd/mm/yyyy
+		lineageTag: 10875ea9-ea26-53db-bbde-d79936e85ded
+		summarizeBy: none
+		sourceColumn: Data
+
+	column Hora
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 32c8f8ca-da7c-5509-b589-1573f3cb8301
+		summarizeBy: none
+		sourceColumn: Hora
+
+	column Tipo
+		dataType: string
+		lineageTag: 02254a93-1c4a-5be3-bf99-0f38cc915355
+		summarizeBy: none
+		sourceColumn: Tipo
+
+	column Regional
+		dataType: string
+		isHidden
+		lineageTag: dba2b217-9ab3-5c3d-9a49-9fed566079fd
+		summarizeBy: none
+		sourceColumn: Regional
+
+	column Fatal
+		dataType: boolean
+		isHidden
+		lineageTag: 9fd468c7-5715-55c1-9e1f-9a150de49364
+		summarizeBy: none
+		sourceColumn: Fatal
+
+	partition fSinistros = m
+		mode: import
+		source =
+				let
+				    Fonte = Boletins,
+				    // A fonte grafa o mesmo tipo de duas formas e separa o atropelamento pelo desfecho.
+				    // Sem agrupar, a letalidade por tipo seria circular.
+				    ComTipo = Table.AddColumn(Fonte, "Tipo", each
+				        if Text.StartsWith([type], "Atropelamento de pessoa") then "Atropelamento de pessoa"
+				        else if Text.StartsWith([type], "Atropelamento de animal") then "Atropelamento de animal"
+				        else if Text.Contains([type], "apotamento") then "Capotamento ou tombamento"
+				        else if Text.StartsWith([type], "Queda e") then "Queda ou vazamento de carga"
+				        else if Text.StartsWith([type], "Queda de pessoa") then "Queda de pessoa de veículo"
+				        else if Text.StartsWith([type], "Queda de veiculo") then "Queda de veículo"
+				        else if Text.StartsWith([type], "Abalroamento") then "Abalroamento"
+				        else if Text.StartsWith([type], "Choque") then "Choque mecânico"
+				        else if Text.StartsWith([type], "Colisao") then "Colisão de veículos"
+				        else "Outros", type text),
+				    // Hipercentro só aparece separado a partir de 2024; volta para Centro-Sul para a série ser comparável.
+				    ComRegional = Table.AddColumn(ComTipo, "Regional", each if [region] = "Hipercentro" then "Centro-Sul" else [region], type text),
+				    Selecao = Table.SelectColumns(ComRegional, {"id", "date", "hour", "Tipo", "Regional", "fatal"}),
+				    Nomes = Table.RenameColumns(Selecao, {{"id", "Boletim"}, {"date", "Data"}, {"hour", "Hora"}, {"fatal", "Fatal"}})
+				in
+				    Nomes

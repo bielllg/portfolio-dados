@@ -1,0 +1,11 @@
+relationship c6d7971e-d21d-590e-8589-78d84b464c5e
+	fromColumn: fSinistros.Data
+	toColumn: dData.Data
+
+relationship 95ba9c7a-27fd-5203-9581-2a47862c8a22
+	fromColumn: fSinistros.Hora
+	toColumn: dHora.Hora
+
+relationship 6efea080-2114-5e1f-8897-42ee6bd34622
+	fromColumn: fSinistros.Regional
+	toColumn: dRegional.Regional
